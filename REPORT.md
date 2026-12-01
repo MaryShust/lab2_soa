@@ -1,408 +1,514 @@
-# Отчёт по проекту Lab2 SOA
+# Описание проекта LabWork SOA (ЛР №2 + ЛР №3)
 
-## 1. Общее описание
-
-Проект представляет собой реализацию лабораторной работы №2 по предмету
-«Информационные системы» (SOA). На основе спецификации OpenAPI
-(`src/docs/openapi.yaml`) реализованы **два веб-сервиса** и **клиентское
-веб-приложение**, работающее поверх их API.
-
-Домен предметной области — коллекция лабораторных работ (класс `LabWork`),
-у каждой из которых есть координаты (`Coordinates`), автор (`Person`) и
-атрибуты сложности (`Difficulty`).
-
-### Состав проекта (многомодульный Maven-проект)
-
-| Модуль             | Назначение                                   | Технологии                          | Сервер / порт          |
-|--------------------|----------------------------------------------|-------------------------------------|------------------------|
-| `labwork-service`  | «Вызываемый» сервис: CRUD + фильтрация/сортировка/пагинация | Spring MVC REST + JPA (Hibernate) + PostgreSQL | Payara, HTTPS :8181 |
-| `bars-service`     | «Вызывающий» сервис: операции поверх API первого | JAX-RS (Jakarta EE) + CDI + Jackson | WildFly, HTTPS :8443/bars |
-| `client`           | Веб-интерфейс для пользователя               | Spring Boot + Thymeleaf + `HttpClient` | Helios / локально :8082 |
-
-Корневой `pom.xml` — агрегатор (`packaging=pom`, версия `2.2.0`), управляет
-зависимостями (BOM Spring Boot 3.5.6, PostgreSQL 42.7.7, Jakarta EE 10, Jackson 2.19.2)
-и модулями. Java 17.
+Документ описывает **фактическое** состояние репозитория: что это за система,
+из каких сервисов состоит, какая у неё архитектура, как она работает и какие
+средства/технологии используются. Описание соответствует коду в текущей ветке
+(никаких «планируемых» компонентов здесь нет).
 
 ---
 
-## 2. Архитектура высокого уровня
+## 1. Назначение и предметная область
+
+Проект — учебная реализация **микросервисной системы** (дисциплина «СОА /
+Информационные системы»). Домен — коллекция **лабораторных работ** (класс
+`LabWork`), у каждой из которых есть:
+
+- название;
+- координаты (`Coordinates`: `x`, `y`);
+- дата создания (генерируется сервером);
+- числовые характеристики: `minimalPoint`, `personalQualitiesMinimum`, `averagePoint`;
+- сложность (`Difficulty`: `NORMAL`, `INSANE`, `TERRIBLE`);
+- необязательный автор (`Person`: имя, дата рождения, рост, вес, паспорт).
+
+Система предоставляет над этой коллекцией REST API (CRUD, фильтрацию,
+сортировку, пагинацию и специальные операции), два бизнес-сервиса и веб-клиент.
+
+Контракт API зафиксирован в `src/docs/openapi.yaml` (OpenAPI 3.0.3) — все
+реализованные эндпоинты строго ему соответствуют.
+
+---
+
+## 2. Соответствие заданию (`task.txt`)
+
+Задание содержит требования двух лабораторных работ. Репозиторий реализует их
+в виде единой микросервисной системы.
+
+| Требование | Как выполнено |
+|---|---|
+| Первый сервис — Spring MVC REST | `labwork-service` (Spring MVC + JPA) |
+| Второй сервис — вызывает API первого | `bars-service` (обращается к `labwork-service`) |
+| Все функции API по спецификации | все `operationId` из `openapi.yaml` реализованы |
+| Клиент на веб-фреймворке | `client` (Spring Boot + Thymeleaf) |
+| Сортировка/фильтрация/пагинация | параметры `sort`, `filter`, `page`, `size` в API и в UI |
+| Человеко-читаемый вывод | HTML-таблицы и параграфы (Thymeleaf) |
+| Информирование об ошибках | тело `{status,message}` + отображение в UI |
+| «Вызываемый» сервис на Spring Cloud | Config + Eureka + Ribbon (`labwork-service`) |
+| Config Service | `config-server` (Spring Cloud Config, native) |
+| Service Discovery = Eureka | `eureka-server` |
+| Load Balancer = Ribbon | Netflix Ribbon (`@LoadBalanced RestTemplate`) |
+| API Gateway = Zuul | `zuul-proxy` (`@EnableZuulProxy`) |
+| Все запросы через Gateway | `client` ходит только на `zuul-proxy` |
+| «Вызывающий» сервис на Spring Boot | `bars-service` (Spring Boot MVC) |
+| Второй экземпляр + HAProxy | `bars-service-1`/`bars-service-2` + `haproxy` |
+| Совместимость API с предыдущими ЛР | сохранена (тот же `openapi.yaml`) |
+
+**Осознанные отступления (важно знать на защите):**
+
+- В версии ЛР №2 сервисы были на Payara (`labwork-service`, WAR) и WildFly
+  (`bars-service`, JAX-RS). В ЛР №3 по заданию оба сервиса переведены на Spring
+  Boot/Spring Cloud, поэтому артефактов WAR/JAX-RS в текущем коде нет — это
+  следствие переработки под ЛР №3.
+- HTTPS с самоподписанным сертификатом организован на **шлюзе** (`zuul-proxy`).
+  Снаружи доступен только HTTPS; внутренний обмен между сервисами идёт по HTTP
+  внутри docker-сети (это типовой паттерн «TLS-терминация на gateway»).
+
+---
+
+## 3. Технологический стек
+
+| Категория | Технология / средство |
+|---|---|
+| Язык / сборка | Java 11, Maven (multi-module), `packaging` jar |
+| Основной фреймворк | Spring Boot **2.3.12.RELEASE** |
+| Микросервисы | Spring Cloud **Hoxton.SR12** (BOM) |
+| Service Discovery | **Netflix Eureka** (server + client) |
+| Client-side LB | **Netflix Ribbon** (`spring-cloud-starter-netflix-ribbon`, `@LoadBalanced`) |
+| API Gateway | **Netflix Zuul** (`@EnableZuulProxy`) |
+| Конфигурация | Spring Cloud Config Server (backend `native`) + Config Client (`bootstrap.yml`) |
+| «Вызываемый» сервис | Spring MVC REST + Spring Data JPA + Hibernate |
+| БД | **PostgreSQL 16** (образ `postgres:16-alpine`), драйвер `42.2.20` |
+| JSON | Jackson + `JavaTimeModule` (ISO-даты) |
+| «Вызывающий» сервис | Spring Boot MVC + `@LoadBalanced RestTemplate` |
+| Веб-клиент | Spring Boot MVC + **Thymeleaf** (`thymeleaf-extras-java8time`) |
+| HTTP-клиент клиента | `java.net.http.HttpClient` (insecure `SSLContext` для self-signed) |
+| Внешняя балансировка | **HAProxy 2.9** |
+| Мониторинг | Spring Boot Actuator (`/actuator/health`) |
+| Контейнеризация | Docker (multi-stage `Dockerfile`) + Docker Compose |
+
+Корневой `pom.xml`: `groupId=inf_system.lab2`, `version=3.0.0`, импорт двух BOM
+(`spring-boot-dependencies` и `spring-cloud-dependencies`). Java 11 потому, что
+настоящие Ribbon и Zuul совместимы только со стеком Boot 2.x / `javax.*`.
+
+---
+
+## 4. Состав проекта (модули)
+
+Многомодульный Maven-проект:
+
+| Модуль | Роль | Ключевые зависимости | Порт |
+|---|---|---|---|
+| `config-server` | Config Service | `spring-cloud-config-server` | 8888 |
+| `eureka-server` | Service Discovery | `spring-cloud-starter-netflix-eureka-server` | 8761 |
+| `zuul-proxy` | API Gateway | `spring-cloud-starter-netflix-zuul`, Ribbon, Eureka, Config | 8443 (HTTPS) |
+| `labwork-service` | «Вызываемый» сервис (источник данных) | web, data-jpa, validation, Actuator, Eureka, Ribbon, Config, PostgreSQL | 8081 |
+| `bars-service` | «Вызывающий» сервис | web, Actuator, Eureka, Ribbon, Config | 8090 / 8091 |
+| `client` | Веб-клиент | web, thymeleaf, thymeleaf-extras-java8time, validation | 8082 |
+
+Вспомогательные файлы:
 
 ```
-                HTTPS (self-signed)
-  ┌────────────┐  ─────────────────────►  ┌──────────────────┐
-  │   client   │                          │ labwork-service  │
-  │ Spring Boot│                          │  Spring MVC REST │
-  │ Thymeleaf  │                          │  Payara :8181    │
-  │  :8082     │                          │  + PostgreSQL    │
-  └────────────┘                          └──────────────────┘
-        │                                          ▲
-        │  HTTPS                                   │ REST (HTTPS)
-        ▼                                          │
-  ┌────────────┐  ─────────────────────────────────┘
-  │bars-service│  (JAX-RS, WildFly :8443/bars)
-  │  CDI/Jackson│  вызывает GET /labworks/{id} и PUT /labworks/{id}
-  └────────────┘
+deploy/haproxy/haproxy.cfg     # балансировка двух экземпляров bars-service
+docker-compose.yml             # весь стек (postgres + 6 модулей + haproxy)
+Dockerfile                     # multi-stage сборка (maven -> JRE), один таргет на модуль
+certs/                         # сертификаты (артефакты ЛР2; в ЛР3 не используются)
+src/docs/openapi.yaml          # спецификация API
 ```
 
-- **labwork-service** не знает о других сервисах — это «источник истины»
-  (хранит данные в PostgreSQL).
-- **bars-service** не имеет собственной БД (кроме in-memory реестра дисциплин),
-  а проксирует вызовы к `labwork-service`.
-- **client** обращается к обоим сервисам по HTTPS, преобразует JSON в
-  человеко-читаемые HTML-страницы (таблицы, параграфы) и отображает ошибки.
-
-Все межсервисные вызовы идут по **HTTPS с самоподписанным сертификатом**;
-HTTP запрещён (в `bars-service` через `web.xml` с `transport-guarantee=CONFIDENTIAL`).
-Оба Java-клиента (`LabWorkClient`, `client.GatewayService`) используют
-`HttpClient` с custom `SSLContext` (TrustManager, доверяющий всем сертификатам) —
-это необходимо для работы с самоподписанным сертификатом серверов.
-
 ---
 
-## 3. labwork-service (Spring MVC REST, Payara)
-
-Каталог: `labwork-service/src/main/java/inf_system/lab2/labwork/`
-
-### 3.1. Точка входа и развёртывание
-
-- `LabWorkServiceApplication` — `@SpringBootApplication`, наследует
-  `SpringBootServletInitializer` (`configure(...)`), что позволяет
-  разворачивать WAR (`finalName=ROOT`) в контейнере (Payara).
-- `pom.xml` исключает встроенный Tomcat из `starter-web` и подключает его со
-  `scope=provided` — приложение работает как WAR, но сохраняет возможность
-  локального запуска `SpringApplication.run`.
-- `config/JpaProxyConfig` — `BeanPostProcessor`, который принудительно задаёт
-  `entityManagerFactoryInterface = EntityManagerFactory` для
-  `LocalContainerEntityManagerFactoryBean`. Это обходной путь для корректной
-  работы JPA/Spring в окружении Payara (issues с проксированием интерфейсов).
-
-### 3.2. Слои
+## 5. Архитектура
 
 ```
-web/          LabWorkController, GlobalExceptionHandler
-service/      LabWorkService
-repository/   LabWorkRepository (JpaRepository + JpaSpecificationExecutor)
-model/        LabWork, Coordinates, Person, Difficulty
-dto/          LabWorkDto, CoordinatesDto, PersonDto, ErrorDto
-query/        QueryParser, CriteriaBuilderSupport, SortField, FilterField,
-              FilterOperator, SortRule, FilterCondition
-exception/    BadRequestException, NotFoundException
-config/       JacksonConfig, JpaProxyConfig
+                       HTTPS (self-signed)
+   ┌──────────┐   ─────────────────────────►  ┌───────────────────────────┐
+   │  client  │                               │  zuul-proxy (API Gateway) │
+   │  :8082   │                               │  HTTPS :8443              │
+   │Thymeleaf │                               └─────────────┬─────────────┘
+   └──────────┘                                             │
+                        ┌─────────────────────────────────┼──────────────────────────┐
+                        │ /labworks/**                    │ /bars/**                 │
+                        ▼ (serviceId → Eureka+Ribbon)      ▼ (url → HAProxy)         │
+               ┌──────────────────┐            ┌──────────────────────┐              │
+               │ labwork-service  │            │ HAProxy :8080        │              │
+               │ «вызываемый»     │            │ roundrobin           │              │
+               │ :8081            │            └───────┬───────┬──────┘              │
+               └────────┬─────────┘                    │       │                     │
+                        │                    ┌─────────▼──┐ ┌──▼─────────┐           │
+                        │                    │bars-svc-1  │ │bars-svc-2  │           │
+                        │                    │ :8090      │ │ :8091      │           │
+                        │                    └─────┬──────┘ └────┬───────┘           │
+                        │      Ribbon (Eureka)     │             │                   │
+                        └──────────────────────────┴─────────────┘◄──────────────────┘
+                                                   │
+                                ┌──────────────────┴───────────────────┐
+                                │                                      │
+                      ┌─────────▼─────────┐                ┌───────────▼──────────┐
+                      │  eureka-server    │                │  config-server       │
+                      │  Discovery :8761  │                │  (native) :8888      │
+                      └───────────────────┘                └──────────────────────┘
 ```
 
-### 3.3. Модель данных (JPA)
+Ключевые принципы:
 
-- `LabWork` (`@Entity`, таблица `lab_work`):
-  - `id` — `@GeneratedValue(IDENTITY)`, `Long`;
-  - `name` — `nullable=false`;
-  - `coordinates` — `@Embedded` (колонки `coord_x`, `coord_y`);
-  - `creationDate` — `ZonedDateTime`, генерируется в сервисе при создании;
-  - `minimalPoint`, `personalQualitiesMinimum`, `averagePoint` — `Double`;
-  - `difficulty` — `@Enumerated(STRING)`;
-  - `author` — `@OneToOne(cascade=ALL, orphanRemoval=true)`, ссылка `author_id`.
-- `Person` (`@Entity`) — `implements Comparable<Person>` с «nulls-first»
-  сравнением по `name → birthday → height → weight → passportID` (используется
-  для операции «минимальный автор»).
-- `Coordinates` — `@Embeddable` (x, y).
-- `Difficulty` — enum `NORMAL, INSANE, TERRIBLE`.
-
-Параметры БД в `application.properties`:
-`jdbc:postgresql://localhost:5432/soa`, пользователь `postgres`,
-`ddl-auto=update`, диалект PostgreSQL, `open-in-view=false`.
-
-### 3.4. REST-контроллер (`LabWorkController`)
-
-Базовый путь `/labworks`. Все операции соответствуют спецификации OpenAPI,
-данные передаются **через query-параметры** (тело запроса не используется).
-
-| Метод | Путь | operationId | Назначение |
-|-------|------|-------------|------------|
-| GET  | `/labworks` | getLabWorks | Пагинация + сортировка + фильтрация |
-| POST | `/labworks` | addLabWork | Создание (201 Created) |
-| GET  | `/labworks/{id}` | getLabWorkById | Получение по id |
-| PUT  | `/labworks/{id}` | updateLabWork | Полное обновление |
-| DELETE | `/labworks/{id}` | deleteLabWork | Удаление (204 No Content) |
-| GET  | `/labworks/by-max-person-min` | getLabWorkWithMinimalAuthor | Объект с минимальным автором |
-| GET  | `/labworks/by-difficulty` | countLabWorksByDifficulty | Количество по сложности |
-| GET  | `/labworks/by-minimal-point-greater-than` | ...GreaterThan | Объекты с minimalPoint > X |
-
-Контроллер `@Validated`, параметры замаплены через `@RequestParam`
-(в т.ч. `author-birthday` как `LocalDate` через `@DateTimeFormat`).
-
-### 3.5. Валидация
-
-В контроллере `validateCreateRequest(...)` проверяет ограничения целостности
-(совпадают с OpenAPI-схемами):
-
-- `name` — непустое;
-- `x ≤ 678`, `y > -963`;
-- `minimalPoint`, `personalQualitiesMinimum`, `averagePoint` > 0;
-- `authorName` непустое (если указано), `authorHeight/Weight` > 0,
-  `passportID` длиной ≤ 34.
-
-Нарушение → `BadRequestException` → HTTP 400 с телом `{"status":400,"message":...}`.
-
-### 3.6. Сервисный слой (`LabWorkService`)
-
-- `list(sort, filter, page, size)` — ключевой метод:
-  - значения по умолчанию `page=1`, `size=50`; проверки `page≥1`, `size∈[1,1000]`;
-  - парсит `sort` и `filter` через `QueryParser`;
-  - строит динамический запрос через **JPA Criteria API**:
-    `CriteriaBuilderSupport.buildPredicates(...)` (AND всех условий) и
-    `buildOrders(...)`; если сортировка не задана — по `id asc`;
-  - пагинация через `setFirstResult((page-1)*size)` и `setMaxResults(size)`;
-  - если `page` вне диапазона — возвращается пустой список.
-- `create/update` — применяют команду (`LabWorkCreateCommand`), при создании
-  выставляется `creationDate = ZonedDateTime.now()`.
-- `getById/delete` — валидируют id (`≥1`), при отсутствии → `NotFoundException` (404).
-- `getWithMinimalAuthor()` — линейный поиск объекта с минимальным `Person`
-  (`compareTo`); если авторов нет → 404.
-- `countByDifficulty(...)` и `getWithMinimalPointGreaterThan(...)` — агрегации
-  в памяти.
-
-Присутствуют методы `findEntity/saveEntity` — публичный API для работы с
-сущностями (используются потенциальными интеграциями).
-
-### 3.7. Механизм фильтрации и сортировки (`query/`)
-
-- `SortField` — enum допустимых полей сортировки с разбором на
-  `rootAttribute` + `nestedAttribute` (например, `coordinates.x` →
-  `coordinates.x`; `author.passportID` → `author.passportID`).
-- `FilterField` — enum полей фильтрации с типом (`NUMBER`, `STRING`, `DATE`,
-  `ENUM`, `OBJECT`) и флагом `nullable`. Поле `author` (OBJECT) допускает
-  только `isnull/notnull`; остальные — `eq/ne/gt/ge/lt/le/contains`.
-- `FilterOperator` — `eq, ne, gt, ge, lt, le, contains, isnull, notnull`.
-- `QueryParser`:
-  - `parseSort("field:dir,field2:dir2")` → список `SortRule`;
-  - `parseFilter("field:op:value,...")` → список `FilterCondition`
-    (значение разбирается максимум на 3 части, чтобы поддержать `:` в значении);
-  - проверяет допустимость поля/оператора и применимость оператора к типу поля.
-- `CriteriaBuilderSupport`:
-  - `resolvePath` — строит вложенный путь (`root.get(attribute).get(nested)`);
-  - `buildPredicate` — для `contains` использует `LIKE lower(...)`, для
-    `isnull/notnull` — `isNull/isNotNull`;
-  - `convertValue` — приводит значение к типу поля (`Double`, `Difficulty`,
-    дата через `parseDate`, строка).
-
-### 3.8. Обработка ошибок (`GlobalExceptionHandler`)
-
-`@RestControllerAdvice` переводит исключения в JSON `ErrorDto`:
-
-| Исключение | HTTP |
-|------------|------|
-| `NotFoundException` | 404 |
-| `BadRequestException` | 400 |
-| `MissingServletRequestParameterException`, `MethodArgumentTypeMismatchException`, `IllegalArgumentException` | 400 («Данные нарушают ограничения целостности») |
-| любое другое `Exception` | 500 («Внутренняя ошибка сервера») |
-
-`config/JacksonConfig` регистрирует `JavaTimeModule` и отключает
-`WRITE_DATES_AS_TIMESTAMPS` — даты сериализуются в ISO-строки.
+- **Единая точка входа** — снаружи ко всей системе обращаются только через
+  `zuul-proxy` (HTTPS). Клиент не знает внутренних адресов.
+- **Service Discovery** — все бизнес-сервисы и шлюз регистрируются в Eureka.
+- **Клиентская балансировка (Ribbon)** — `bars-service` вызывает
+  `labwork-service` по логическому имени `labwork-service`, Ribbon выбирает
+  экземпляр по данным Eureka.
+- **Серверная балансировка (HAProxy)** — два экземпляра `bars-service`
+  уравновешиваются HAProxy (round-robin, health-check).
+- **Централизованная конфигурация** — сервисы подтягивают настройки из
+  Config Server.
+- **TLS-терминация на шлюзе** — self-signed сертификат на `zuul-proxy`.
 
 ---
 
-## 4. bars-service (JAX-RS, WildFly)
+## 6. Как работает каждый компонент
 
-Каталог: `bars-service/src/main/java/inf_system/lab2/bars/`
+### 6.1. config-server (Config Service)
 
-### 4.1. Развёртывание
+- `@EnableConfigServer`, backend `native`, `search-locations=classpath:/config`.
+- Файлы конфигурации: `config/application.yml` (общие настройки Eureka для всех),
+  `config/labwork-service.yml`, `config/bars-service.yml`, `config/zuul-proxy.yml`.
+- Отдаёт конфиг по `GET /{application}/{profile}`, клиент идентифицируется по
+  `spring.application.name`.
 
-- `BarsApplication` — `@ApplicationPath("/")`, `extends Application`
-  (JAX-RS entrypoint). WAR собирается как `bars.war`, доступен по
-  `https://localhost:8443/bars/...`.
-- `webapp/WEB-INF/web.xml` — `security-constraint` с
-  `transport-guarantee=CONFIDENTIAL` на `/*` (принудительный HTTPS).
-- `webapp/WEB-INF/beans.xml` — CDI `bean-discovery-mode="all"`.
-- `JacksonProvider` — `@Provider`, наследует `JacksonJsonProvider` и реализует
-  `ContextResolver<ObjectMapper>` (JavaTimeModule, ISO-даты).
+**Config Client.** В каждом сервисе есть `bootstrap.yml` (в Boot 2.3 bootstrap
+включён по умолчанию):
 
-### 4.2. Ресурсы (JAX-RS endpoints)
+```yaml
+spring:
+  application:
+    name: labwork-service        # имя приложения → какой файл конфига отдать
+  cloud:
+    config:
+      uri: ${CONFIG_SERVER_URL:http://localhost:8888}
+      fail-fast: false            # не падать, если Config Server недоступен
+```
 
-`resource/DisciplineResource` — `@Path("/discipline/{discipline-id}/labwork")`,
-`POST /{labwork-id}/add` → `BarsService.addLabWorkToDiscipline`.
+### 6.2. eureka-server (Service Discovery)
 
-`resource/DifficultyResource` — `@Path("/labwork/{labwork-id}/difficulty")`,
-`POST /increase?steps-count=N` → `BarsService.increaseDifficulty`.
+- `@EnableEurekaServer`, порт 8761.
+- `register-with-eureka=false`, `fetch-registry=false` (реестр сам себя не
+  регистрирует), `enable-self-preservation=false` (предсказуемость в Docker).
+- Клиенты регистрируются при старте, шлют heartbeat и периодически забирают
+  реестр. Проверка: `GET http://localhost:8761/eureka/apps`.
 
-### 4.3. Бизнес-логика (`BarsService`)
+### 6.3. zuul-proxy (API Gateway)
 
-- `addLabWorkToDiscipline(disciplineId, labWorkId)`:
-  1. валидация id (≥1) → иначе `BadRequestException` (400);
-  2. проверка существования дисциплины в `DisciplineStore` → иначе 404;
-  3. `labWorkClient.getById(labWorkId)` — проверка существования работы
-     (404, если нет);
-  4. `disciplineStore.add(...)`; повторное добавление → `ConflictException` (409).
-- `increaseDifficulty(labWorkId, stepsCount)`:
-  - валидация `stepsCount ≥ 1`;
-  - читает работу из первого сервиса;
-  - повышает сложность по шкале `NORMAL → INSANE → TERRIBLE`
-    (`SCALE[ordinal + stepsCount]`); выход за пределы → 400;
-  - сохраняет изменение обратно в первый сервис через `PUT /labworks/{id}`.
-- `countByDifficulty(...)` — делегирует в `labWorkClient.countByDifficulty`.
+- `@EnableZuulProxy` + `@EnableDiscoveryClient`, порт 8443 с HTTPS.
+- TLS: `server.ssl` → `classpath:keystore.p12` (PKCS12, alias `zuul`,
+  пароль `changeit`).
+- Маршруты (`application.yml`):
 
-### 4.4. Клиент первого сервиса (`client/LabWorkClient`)
+```yaml
+zuul:
+  ignored-services: '*'
+  strip-prefix: false            # сохранить пути API (/labworks/..., /bars/...)
+  routes:
+    labwork:
+      path: /labworks/**
+      serviceId: labwork-service # через Eureka + Ribbon
+      stripPrefix: false
+    bars:
+      path: /bars/**
+      url: ${BARS_ROUTE_URI:http://localhost:8080}  # напрямую в HAProxy
+      stripPrefix: false
+```
 
-- Использует `java.net.http.HttpClient` с **insecure** `SSLContext` (TrustManager
-  доверяет всем сертификатам) и без проверки hostname — для самоподписанного
-  сертификата. Адрес по умолчанию `https://localhost:8181`.
-- `getById` — GET `/labworks/{id}` (200 → `LabWork`, 404 → `empty`, 400 → 400).
-- `update` — PUT `/labworks/{id}?<query>`; query собирается `LabWorkQueryBuilder`.
-- `countByDifficulty` — GET `/labworks/by-difficulty?difficulty=...`.
-- Исключения: `UpstreamFailureException` (status>=500/сбой), 
-  `BadUpstreamRequestException`, `NotFoundUpstreamException`.
+- `stripPrefix: false` критично: по умолчанию Zuul срезает префикс, и
+  `/labworks/1` ушёл бы в `/1`.
+- Ribbon прогрет (`ribbon.eager-load`), таймаут Hystrix увеличен до 15 c,
+  чтобы первый (холодный) вызов к `labwork-service` не падал по таймауту.
 
-`client/LabWorkQueryBuilder` — собирает query-строку из объекта `LabWork`
-(все поля, включая автора), URL-кодируя значения.
+### 6.4. labwork-service («Вызываемый» сервис)
 
-`config/ServiceConfig.labWorkBaseUrl()` — разрешает адрес первого сервиса:
-системное свойство `labwork.service.url` → переменная окружения
-`LABWORK_SERVICE_URL` → значение по умолчанию `https://localhost:8181`.
+- Spring Boot + Spring MVC REST + Spring Data JPA (Hibernate) + PostgreSQL.
+- Порт 8081, конфигурация БД из переменных окружения:
 
-`service/LabWorkClientProducer` — CDI-продюсер (`@Produces @Singleton`) для
-`LabWorkClient` (double-checked locking).
+```properties
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/soa}
+spring.datasource.username=${DB_USER:postgres}
+spring.datasource.password=${DB_PASSWORD:test}
+spring.jpa.hibernate.ddl-auto=update
+```
 
-### 4.5. Хранилище дисциплин (`DisciplineStore`)
+- Регистрируется в Eureka, зависит от Ribbon и Config Client.
+- Слои:
 
-`@ApplicationScoped`, хранит в памяти (`ConcurrentHashMap<Long, Set<Long>>`)
-соответствие «дисциплина → набор labwork-id». Набор известных дисциплин
-конфигурируется свойством `bars.disciplines` / env `BARS_DISCIPLINES`
-(по умолчанию `1,2,3`). Данные не персистентны (in-memory).
+```
+web/         LabWorkController, GlobalExceptionHandler
+service/     LabWorkService (бизнес-логика, маппинг Entity→DTO)
+repository/  LabWorkRepository (JpaRepository)
+model/       LabWork, Coordinates, Person, Difficulty (JPA-сущности)
+dto/         LabWorkDto, CoordinatesDto, PersonDto, ErrorDto
+query/       QueryParser, CriteriaBuilderSupport, SortField/FilterField/Operator/...
+exception/   BadRequestException, NotFoundException
+config/      JacksonConfig (JavaTimeModule, ISO-даты)
+```
 
-### 4.6. Обработка ошибок
+- **REST-контроллер** (`/labworks`) — все операции OpenAPI, данные через
+  query-параметры (тело не используется).
+- **Валидация** ограничений целостности в контроллере: `x≤678`, `y>-963`,
+  `minimalPoint/personalQualitiesMinimum/averagePoint>0`, автор — непустое имя,
+  рост/вес > 0, `passportID ≤ 34`. Нарушение → HTTP 400.
+- **Фильтрация/сортировка/пагинация** — см. раздел 7.
+- **Обработка ошибок** — `@RestControllerAdvice` → JSON `{status,message}`
+  (404 Not Found, 400 Bad Request, 500 Internal).
 
-- `BarsExceptionMapper` (`ExceptionMapper<RuntimeException>`) — `BadRequest→400`,
-  `NotFound→404`, `Conflict→409`, иначе 500.
-- `UpstreamExceptionMapper` (`ExceptionMapper<UpstreamFailureException>`) — 500
-  с сообщением о сбое вызова первого сервиса.
+### 6.5. bars-service («Вызывающий» сервис)
 
-Тело ошибки — `model/ErrorResponse` (`status`, `message`).
+- Spring Boot MVC, `server.servlet.context-path=/bars`, порты 8090/8091
+  (два экземпляра).
+- Регистрируется в Eureka, использует **Ribbon** через `@LoadBalanced
+  RestTemplate` — ходит на `http://labwork-service/...` (имя из Eureka):
 
----
+```java
+@Bean
+@LoadBalanced
+public RestTemplate loadBalancedRestTemplate() { return new RestTemplate(); }
+```
 
-## 5. client (Spring Boot + Thymeleaf)
+- Ресурсы (`@RestController`):
 
-Каталог: `client/src/main/java/inf_system/lab2/client/`
+| Метод | Путь | Назначение |
+|---|---|---|
+| POST | `/bars/discipline/{discipline-id}/labwork/{labwork-id}/add` | добавить работу в дисциплину |
+| POST | `/bars/labwork/{labwork-id}/difficulty/increase?steps-count=N` | повысить сложность |
 
-### 5.1. Конфигурация
+- **Бизнес-логика** (`BarsService`):
+  - `addLabWorkToDiscipline`: валидация id → проверка дисциплины → `getById`
+    у первого сервиса → добавление (повтор → 409 Conflict);
+  - `increaseDifficulty`: валидация `steps-count ≥ 1` → `getById` →
+    `NORMAL→INSANE→TERRIBLE` на N шагов (выход за границу → 400) → `PUT`
+    в первый сервис.
+- **Клиент первого сервиса** (`LabWorkClient`) — `@LoadBalanced RestTemplate`,
+  логическое имя `labwork-service`; ошибки апстрима маппятся в 400/404/500.
+- **DisciplineStore** — in-memory (`ConcurrentHashMap`), набор известных
+  дисциплин задаётся `bars.disciplines` / `BARS_DISCIPLINES` (по умолчанию `1,2,3`).
+  Данные не персистентны.
+- **Обработка ошибок** — `@RestControllerAdvice` → `{status,message}`
+  (400/404/409/500).
 
-- `ClientApplication` — `@SpringBootApplication`.
-- `application.properties`: порт `8082`; адреса сервисов
-  `services.labwork.url=https://localhost:8181`,
-  `services.bars.url=https://localhost:8443/bars`.
+### 6.6. HAProxy (внешняя балансировка bars)
 
-### 5.2. Слой шлюза (`service/GatewayService`)
+`deploy/haproxy/haproxy.cfg`:
 
-Единая точка обращения к обоим сервисам. Использует `java.net.http.HttpClient`
-с insecure `SSLContext` (self-signed). Методы:
+```
+frontend bars_frontend  bind *:8080  →  backend bars_backend
+backend bars_backend:
+  balance roundrobin
+  option httpchk GET /bars/actuator/health
+  server bars1 bars-service-1:8090 check
+  server bars2 bars-service-2:8091 check
+frontend stats  bind *:8404  stats uri /stats
+```
 
-- `getLabWorks(page, size, sort, filter)` — с фильтрацией/сортировкой/пагинацией;
-- `getLabWork(id)`, `createLabWork(form)`, `updateLabWork(id, form)`,
-  `deleteLabWork(id)`;
-- `getMinimalAuthor()`, `countByDifficulty(difficulty)`,
-  `greaterThanMinimalPoint(value)`;
-- `addToDiscipline(disciplineId, labWorkId)` (bars), `increaseDifficulty(id, steps)` (bars).
+HAProxy маршрутизирует запросы к двум экземплярам `bars-service` по кругу и
+исключает упавшие (health-check). Gateway ходит на `http://haproxy:8080`.
 
-`requireSuccess(...)` разбирает тело ошибки сервиса (`message`) и бросает
-`GatewayException(status, message)`. При недоступности — `502`.
+### 6.7. client (веб-клиент)
 
-`buildFormQuery(...)` собирает query-строку из `LabWorkForm` в точном
-соответствии с именами параметров API.
-
-### 5.3. Веб-слой (`web/ClientController`)
-
-| Метод | URL | Шаблон | Назначение |
-|-------|-----|--------|------------|
-| GET | `/` | index | Список с формой sort/filter/page/size |
-| GET | `/labworks/new` | form | Форма создания |
-| GET | `/labworks/{id}` | view | Просмотр объекта |
-| GET | `/labworks/{id}/edit` | form | Форма редактирования |
-| POST | `/labworks` | → redirect | Создание |
-| POST | `/labworks/{id}` | → redirect | Обновление |
-| POST | `/labworks/{id}/delete` | → redirect | Удаление |
-| GET | `/special/min-author` | view | Минимальный автор |
-| GET | `/special/by-difficulty` | byDifficulty | Подсчёт по сложности |
-| GET | `/special/greater-than` | greaterThan | minimalPoint > X |
-| POST | `/bars/discipline/{d}/labwork/{id}/add` | view | Добавить в дисциплину (Bars) |
-| POST | `/bars/labwork/{id}/increase` | view | Повысить сложность (Bars) |
-
-Все операции обёрнуты в `try/catch (GatewayException)`: при ошибке сервиса
-пользователю показывается сообщение (`error`-блок или страница `error.html`).
-
-### 5.4. Модели и шаблоны
-
-- Модели: `LabWork`, `Coordinates`, `Person`, `Difficulty`, `LabWorkForm`
-  (форма с `@DateTimeFormat` для `authorBirthday`), `ApiError`.
-- Thymeleaf-шаблоны (`src/main/resources/templates/`):
-  `index.html` (таблица коллекции + фильтры), `form.html` (создание/редактирование),
-  `view.html` (детали + операции Bars), `byDifficulty.html`, `greaterThan.html`,
-  `error.html`. Стиль — `static/css/style.css`.
-
-Данные преобразуются в человеко-читаемый вид: координаты формата `x=.., y=..`,
-даты через `#temporals.format(...)`, автор разворачивается в набор параграфов.
-
----
-
-## 6. Потоки выполнения (примеры сценариев)
-
-**Просмотр коллекции с фильтром:**
-`client GET /?sort=name:asc&filter=difficulty:eq:TERRIBLE`
-→ `GatewayService.getLabWorks` → HTTPS `GET /labworks?...` на labwork-service
-→ `LabWorkService.list` → JPA Criteria (predicates + orders + пагинация)
-→ JSON-массив → Thymeleaf → HTML-таблица.
-
-**Повышение сложности через Bars:**
-`client POST /bars/labwork/5/increase?steps=1`
-→ `GatewayService.increaseDifficulty` → HTTPS `POST /bars/labwork/5/difficulty/increase`
-на bars-service → `BarsService.increaseDifficulty` → `LabWorkClient.getById(5)`
-(HTTPS к labwork-service) → повышение enum → `LabWorkClient.update`
-(HTTPS `PUT /labworks/5?name=...`) → обновлённый `LabWork` возвращается клиенту.
-
-**Добавление в дисциплину:**
-`client POST /bars/discipline/1/labwork/5/add`
-→ bars-service `DisciplineStore.disciplineExists(1)` → `getById(5)` →
-`DisciplineStore.add(1,5)`. Повтор → 409 Conflict.
+- Spring Boot MVC + Thymeleaf, порт 8082.
+- Ходит **только на шлюз**: `services.gateway.url=https://localhost:8443`.
+- Единая точка обращения — `GatewayService` на `java.net.http.HttpClient` с
+  insecure `SSLContext` (доверие self-signed сертификату шлюза).
+- Экраны (Thymeleaf-шаблоны): `index` (таблица + форма sort/filter/page/size),
+  `form` (создание/редактирование), `view` (детали + операции Bars),
+  `byDifficulty`, `greaterThan`, `error`.
+- Данные преобразуются в человеко-читаемый вид (таблицы, даты через
+  `#temporals.format`, координаты `x=.., y=..`, автор в виде параграфов).
+- Ошибки сервисов (`GatewayException(status, message)`) показываются
+  пользователю в блоке ошибки или на странице `error`.
 
 ---
 
-## 7. Соответствие требованиям задания
+## 7. Контракт API (`src/docs/openapi.yaml`)
 
-| Требование | Реализация |
-|------------|------------|
-| Первый сервис — Spring MVC REST, Payara | `labwork-service` (WAR `ROOT`, `SpringBootServletInitializer`) |
-| Второй сервис — JAX-RS, WildFly, вызывает API первого | `bars-service` (`Application`, `@Path`, CDI, `LabWorkClient`) |
-| Все функции API строго по спецификации | контроллеры/ресурсы реализуют все `operationId` из `openapi.yaml` |
-| HTTPS с самоподписанным сертификатом, HTTP запрещён | insecure `HttpClient` в клиентах; `web.xml` `CONFIDENTIAL` в bars |
-| Клиент на любом веб-фреймворке (Helios) | Spring Boot + Thymeleaf (`client`, jar) |
-| Сортировка, фильтрация, пагинация | параметры `sort`, `filter`, `page`, `size` в API и UI |
-| Человеко-читаемый вид | HTML-таблицы/параграфы через Thymeleaf |
-| Информирование об ошибках | `GatewayException` + `error`-блок/`error.html`, JSON `Error` |
+### 7.1. labwork-service — `/labworks`
+
+| Метод | Путь | operationId | Ответ |
+|---|---|---|---|
+| GET | `/labworks` | `getLabWorks` | 200 список (page/size/sort/filter) |
+| POST | `/labworks` | `addLabWork` | 201 созданный объект |
+| GET | `/labworks/{id}` | `getLabWorkById` | 200 / 404 |
+| PUT | `/labworks/{id}` | `updateLabWork` | 200 / 400 / 404 |
+| DELETE | `/labworks/{id}` | `deleteLabWork` | 204 / 404 |
+| GET | `/labworks/by-max-person-min` | `getLabWorkWithMinimalAuthor` | 200 / 404 |
+| GET | `/labworks/by-difficulty?difficulty=` | `countLabWorksByDifficulty` | 200 (число) |
+| GET | `/labworks/by-minimal-point-greater-than?minimal-point=` | `getLabWorksWithMinimalPointGreaterThan` | 200 (список) |
+
+Создание/обновление — **только query-параметры** (`name`, `x`, `y`,
+`minimal-point`, `personal-qualities-minimum`, `average-point`, `difficulty`,
+`author-name`, `author-birthday`, `author-height`, `author-weight`,
+`author-passport-id`).
+
+### 7.2. bars-service — `/bars`
+
+| Метод | Путь | operationId |
+|---|---|---|
+| POST | `/bars/discipline/{discipline-id}/labwork/{labwork-id}/add` | `addLabWorkToDiscipline` |
+| POST | `/bars/labwork/{labwork-id}/difficulty/increase?steps-count=` | `increaseDifficulty` |
+
+### 7.3. Сортировка, фильтрация, пагинация
+
+- **`sort`** — `поле:направление`, несколько через запятую, применяются
+  последовательно: `?sort=name:asc,coordinates.x:desc,author.height:asc`.
+  Поля: `id, name, coordinates.x, coordinates.y, creationDate, minimalPoint,
+  personalQualitiesMinimum, averagePoint, difficulty, author.name,
+  author.birthday, author.height, author.weight, author.passportID`.
+- **`filter`** — `поле:оператор:значение`, несколько через запятую (AND):
+  `?filter=difficulty:eq:TERRIBLE,minimalPoint:gt:10,author.name:contains:Ivan`.
+  Операторы: `eq, ne, gt, ge, lt, le, contains, isnull, notnull`
+  (`isnull/notnull` применимы к полю `author`). Неверное поле/оператор → 400.
+- **`page`** (с 1, по умолчанию 1), **`size`** (1..1000, по умолчанию 50).
+  Если `page` вне диапазона — пустой массив.
+
+Реализация: `QueryParser` разбирает строки и валидирует поля/операторы,
+`CriteriaBuilderSupport` строит динамический запрос через **JPA Criteria API**
+(predicates + orders + `setFirstResult`/`setMaxResults`).
 
 ---
 
-## 8. Сборка и запуск (кратко)
+## 8. Модель данных (JPA, `labwork-service`)
 
-1. `mvn clean package` — собирает все модули
-   (`labwork-service/target/ROOT.war`, `bars-service/target/bars.war`,
-   `client/target/client.jar`).
-2. Развернуть `ROOT.war` в Payara (HTTPS :8181), `bars.war` в WildFly
-   (HTTPS :8443/bars).
-3. Настроить PostgreSQL: БД `soa`, пользователь `postgres`/`test`
-   (см. `labwork-service/src/main/resources/application.properties`).
-4. Запустить клиент: `java -jar client/target/client.jar` → http://localhost:8082.
-
-Адрес первого сервиса для bars-service задаётся свойством
-`labwork.service.url` / env `LABWORK_SERVICE_URL`; список дисциплин —
-`bars.disciplines` / env `BARS_DISCIPLINES`.
+- `LabWork` (`@Entity`, таблица `lab_work`): `id` (IDENTITY), `name`,
+  `coordinates` (`@Embedded`), `creationDate`, `minimalPoint`,
+  `personalQualitiesMinimum`, `averagePoint`, `difficulty`
+  (`@Enumerated(STRING)`), `author` (`@OneToOne(cascade=ALL)`).
+- `Person` (`@Entity`): `name`, `birthday`, `height`, `weight`, `passportID`;
+  реализует `Comparable<Person>` (сравнение «nulls-first» по
+  name→birthday→height→weight→passportID — для операции «минимальный автор»).
+- `Coordinates` (`@Embeddable`): `x` (≤678), `y` (>−963).
+- `Difficulty`: `NORMAL, INSANE, TERRIBLE`.
 
 ---
 
-## 9. Замечания и потенциальные улучшения
+## 9. Потоки выполнения (сценарии)
 
-- `bars-service` использует in-memory `DisciplineStore` — данные не
-  переживают перезапуск; при необходимости можно вынести в БД.
-- Агрегации `countByDifficulty` и `getWithMinimalPointGreaterThan` в
-  `labwork-service` загружают весь набор (`findAll`) — для больших коллекций
-  стоит заменить на SQL-агрегаты/`count`-запросы.
-- Валидация ограничений целостности дублируется в контроллере и JPA — при
-  развитии имеет смысл централизовать через Bean Validation.
-- Клиенты намеренно «доверяют всем» сертификатам (требование self-signed);
-  для продакшена нужен `truststore` с конкретным сертификатом.
+**Просмотр коллекции с фильтром и сортировкой:**
+```
+client GET /?sort=name:asc&filter=difficulty:eq:INSANE&page=1&size=10
+  → GatewayService → HTTPS GET https://gateway:8443/labworks?... 
+  → Zuul (маршрут /labworks/**) → Eureka+Ribbon → labwork-service
+  → JPA Criteria (predicates + orders + limit/offset) → JSON
+  → Thymeleaf → HTML-таблица
+```
+
+**Повышение сложности через «вызывающий» сервис:**
+```
+client POST /bars/labwork/1/increase?steps=1
+  → HTTPS POST https://gateway:8443/bars/labwork/1/difficulty/increase?steps-count=1
+  → Zuul (маршрут /bars/**) → HAProxy (round-robin) → bars-service
+  → LabWorkClient.getById(1)   ──Ribbon→ labwork-service
+  → повышение difficulty (NORMAL→INSANE→TERRIBLE)
+  → LabWorkClient.update(...)  ──Ribbon→ labwork-service
+  → обновлённый JSON → клиенту
+```
+
+**Старт сервиса:**
+```
+Spring Boot → Config Client идёт в Config Server за конфигом (по имени)
+            → Eureka Client регистрируется (имя, ip, порт, UP) и шлёт heartbeat
+            → Gateway/Ribbon подтягивают реестр и видят новый экземпляр
+```
+
+---
+
+## 10. Конфигурация и переменные окружения
+
+| Переменная | Где | Назначение | По умолчанию |
+|---|---|---|---|
+| `SERVER_PORT` | все | порт | по модулю |
+| `CONFIG_SERVER_URL` | сервисы/шлюз | адрес Config Server | `http://localhost:8888` |
+| `EUREKA_URL` | все | адрес Eureka | `http://localhost:8761/eureka/` |
+| `DB_URL` / `DB_USER` / `DB_PASSWORD` | labwork | доступ к PostgreSQL | `jdbc:postgresql://localhost:5432/soa` / `postgres` / `test` |
+| `BARS_DISCIPLINES` | bars | известные дисциплины | `1,2,3` |
+| `LABWORK_SERVICE_ID` | bars | логическое имя апстрима | `labwork-service` |
+| `BARS_ROUTE_URI` | zuul | адрес HAProxy для `/bars/**` | `http://localhost:8080` |
+| `ZUUL_STRIP_PREFIX` | zuul | сохранять префикс путей | `false` |
+| `SERVICES_GATEWAY_URL` | client | адрес шлюза | `https://localhost:8443` |
+
+---
+
+## 11. Сборка и запуск
+
+### Docker (рекомендуется)
+
+`docker-compose.yml` поднимает весь стек: `postgres`, `config-server`,
+`eureka-server`, `labwork-service`, `bars-service-1`, `bars-service-2`,
+`haproxy`, `zuul-proxy`, `client`.
+
+```bash
+docker compose -p lab3 up -d --build
+```
+
+| Что | Адрес |
+|---|---|
+| Веб-клиент | http://localhost:18082 |
+| API Gateway (Zuul, HTTPS, self-signed) | https://localhost:18443 |
+| Eureka | http://localhost:18761 |
+| Config Server | http://localhost:18888 |
+| HAProxy stats | http://localhost:18405/stats |
+
+Остановка: `docker compose -p lab3 down`.
+
+`Dockerfile` — multi-stage: сборка в `maven:3.8.6-openjdk-11-slim`, запуск в
+`eclipse-temurin:11-jre`; отдельный build-target на каждый модуль.
+
+### Локально
+
+1. `mvn clean package` — соберёт все модули (`target/*.jar`).
+2. Запустить PostgreSQL (БД `soa`, `postgres`/`test`).
+3. Запустить `config-server`, затем `eureka-server`.
+4. Запустить `labwork-service`, два экземпляра `bars-service` (`SERVER_PORT=8090/8091`),
+   `zuul-proxy`, `client`.
+5. Клиент: http://localhost:8082.
+
+---
+
+## 12. Проверка работоспособности
+
+```bash
+# создание объекта через шлюз
+curl -k -X POST "https://localhost:18443/labworks?name=LabIoT&x=10&y=20\
+&minimal-point=5&personal-qualities-minimum=2&average-point=4.5\
+&difficulty=NORMAL&author-name=Ivan&author-birthday=2000-01-01\
+&author-height=180&author-weight=75&author-passport-id=AB123"      # 201
+
+# список с фильтром/сортировкой/пагинацией
+curl -k "https://localhost:18443/labworks?sort=name:asc&filter=difficulty:eq:INSANE&page=1&size=5"
+
+# операция bars (Gateway → HAProxy → bars → Ribbon → labwork)
+curl -k -X POST "https://localhost:18443/bars/labwork/1/difficulty/increase?steps-count=1"
+curl -k -X POST "https://localhost:18443/bars/discipline/1/labwork/1/add"   # повтор → 409
+
+# ошибка валидации
+curl -k -X POST "https://localhost:18443/labworks?name=Bad&x=999&y=1\
+&minimal-point=1&personal-qualities-minimum=1&average-point=1&difficulty=NORMAL"  # 400
+
+# реестр
+curl http://localhost:18761/eureka/apps
+```
+
+Ожидается: `LABWORK-SERVICE` (1 экземпляр), `BARS-SERVICE` (2 экземпляра),
+`ZUUL-PROXY`; в логах HAProxy — чередование `bars1`/`bars2`.
+
+---
+
+## 13. Замечания и ограничения
+
+- **HTTPS только на шлюзе.** Внутренний обмен идёт по HTTP внутри docker-сети;
+  снаружи доступен только HTTPS (`zuul-proxy`). Это отличается от буквального
+  требования ЛР №2 «оба сервиса по HTTPS», но соответствует роли gateway и ЛР №3.
+- **`certs/`** — сертификаты от версии ЛР №2 (Payara/WildFly), в текущей
+  архитектуре не используются.
+- **`countByDifficulty` в `bars-service`** присутствует, но отдельного эндпоинта
+  у него нет (клиент считает количество напрямую через `labwork-service`).
+- **`DisciplineStore`** — in-memory, данные не переживают перезапуск.
+- **Агрегации** `countByDifficulty` / `getWithMinimalPointGreaterThan` в
+  `labwork-service` загружают весь набор (`findAll`) — приемлемо для учебной
+  задачи, не масштабируется на большие коллекции.
+- **`labwork-service`** всё ещё наследует `SpringBootServletInitializer`
+  (артефакт ЛР2); для запуска как jar это не мешает.
