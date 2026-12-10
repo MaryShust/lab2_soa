@@ -1,0 +1,11 @@
+spring:
+  servlet:
+    context-path: /bars
+
+bars:
+  disciplines: ${BARS_DISCIPLINES:1,2,3}
+  upstream:
+    service-id: labwork-service
+  info:
+    role: calling-service
+    load-balancer: Ribbon

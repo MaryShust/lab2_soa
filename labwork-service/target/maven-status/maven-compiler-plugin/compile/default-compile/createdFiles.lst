@@ -13,8 +13,6 @@ inf_system\lab2\labwork\config\JacksonConfig.class
 inf_system\lab2\labwork\exception\NotFoundException.class
 inf_system\lab2\labwork\query\CriteriaBuilderSupport$1.class
 inf_system\lab2\labwork\dto\ErrorDto.class
-inf_system\lab2\labwork\config\JpaProxyConfig$1.class
-inf_system\lab2\labwork\config\JpaProxyConfig.class
 inf_system\lab2\labwork\query\CriteriaBuilderSupport.class
 inf_system\lab2\labwork\dto\PersonDto.class
 inf_system\lab2\labwork\query\FilterOperator.class

@@ -3,12 +3,12 @@ package inf_system.lab2.labwork.query;
 import inf_system.lab2.labwork.exception.BadRequestException;
 import inf_system.lab2.labwork.model.Difficulty;
 import inf_system.lab2.labwork.model.LabWork;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.Expression;
-import jakarta.persistence.criteria.Order;
-import jakarta.persistence.criteria.Path;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.Expression;
+import javax.persistence.criteria.Order;
+import javax.persistence.criteria.Path;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;

@@ -1,11 +1,11 @@
 package inf_system.lab2.labwork.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -144,9 +144,10 @@ public class Person implements Comparable<Person> {
         if (this == o) {
             return true;
         }
-        if (!(o instanceof Person person)) {
+        if (!(o instanceof Person)) {
             return false;
         }
+        Person person = (Person) o;
         return Objects.equals(name, person.name)
                 && Objects.equals(birthday, person.birthday)
                 && Objects.equals(height, person.height)

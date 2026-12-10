@@ -3,21 +3,22 @@ package inf_system.lab2.bars.service;
 import inf_system.lab2.bars.client.LabWorkClient;
 import inf_system.lab2.bars.model.Difficulty;
 import inf_system.lab2.bars.model.LabWork;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-@ApplicationScoped
+@Service
 public class BarsService {
 
     private static final Difficulty[] SCALE = {Difficulty.NORMAL, Difficulty.INSANE, Difficulty.TERRIBLE};
 
-    @Inject
-    private DisciplineStore disciplineStore;
+    private final DisciplineStore disciplineStore;
+    private final LabWorkClient labWorkClient;
 
-    @Inject
-    private LabWorkClient labWorkClient;
+    public BarsService(DisciplineStore disciplineStore, LabWorkClient labWorkClient) {
+        this.disciplineStore = disciplineStore;
+        this.labWorkClient = labWorkClient;
+    }
 
     public LabWork addLabWorkToDiscipline(Long disciplineId, Long labWorkId) {
         if (disciplineId == null || disciplineId < 1 || labWorkId == null || labWorkId < 1) {
