@@ -1,0 +1,168 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: soa
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: test
+    volumes:
+      - pgdata_legacy:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d soa"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [soa_legacy]
+
+  config-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: config_server
+    ports:
+      - "18888:8888"
+    networks: [soa_legacy]
+
+  eureka-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: eureka_server
+    ports:
+      - "18761:8761"
+    networks: [soa_legacy]
+
+  labwork-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: labwork_service
+    environment:
+      SERVER_PORT: "8081"
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      DB_URL: jdbc:postgresql://postgres:5432/soa
+      DB_USER: postgres
+      DB_PASSWORD: test
+    depends_on:
+      postgres:
+        condition: service_healthy
+      config-server:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    networks: [soa_legacy]
+
+  bars-service-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: bars_service
+    environment:
+      SERVER_PORT: "8090"
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      BARS_DISCIPLINES: "1,2,3"
+    depends_on:
+      config-server:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+      labwork-service:
+        condition: service_started
+    networks: [soa_legacy]
+
+  bars-service-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: bars_service
+    environment:
+      SERVER_PORT: "8091"
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      BARS_DISCIPLINES: "1,2,3"
+    depends_on:
+      config-server:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+      labwork-service:
+        condition: service_started
+    networks: [soa_legacy]
+
+  bars-service-3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: bars_service
+    environment:
+      SERVER_PORT: "8092"
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      BARS_DISCIPLINES: "1,2,3"
+    depends_on:
+      config-server:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+      labwork-service:
+        condition: service_started
+    networks: [soa_legacy]
+
+  haproxy:
+    image: haproxy:2.9-alpine
+    volumes:
+      - ./deploy/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "18081:8080"
+      - "18405:8404"
+    depends_on:
+      - bars-service-1
+      - bars-service-2
+      - bars-service-3
+    networks: [soa_legacy]
+
+  zuul-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: zuul_proxy
+    environment:
+      SERVER_PORT: "8443"
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      BARS_ROUTE_URI: http://haproxy:8080
+      ZUUL_STRIP_PREFIX: "false"
+    ports:
+      - "18443:8443"
+    depends_on:
+      config-server:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+      haproxy:
+        condition: service_started
+      labwork-service:
+        condition: service_started
+    networks: [soa_legacy]
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: client_app
+    environment:
+      SERVICES_GATEWAY_URL: https://zuul-proxy:8443
+    ports:
+      - "18082:8082"
+    depends_on:
+      - zuul-proxy
+    networks: [soa_legacy]
+
+volumes:
+  pgdata_legacy:
+
+networks:
+  soa_legacy:
+    driver: bridge

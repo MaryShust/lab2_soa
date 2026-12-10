@@ -1,0 +1,27 @@
+zuul:
+  ignored-services: '*'
+  strip-prefix: false
+  routes:
+    labwork:
+      path: /labworks/**
+      serviceId: labwork-service
+      stripPrefix: false
+    bars:
+      path: /bars/**
+      url: ${BARS_ROUTE_URI:http://localhost:8080}
+      stripPrefix: false
+
+ribbon:
+  ConnectTimeout: 5000
+  ReadTimeout: 10000
+  eager-load:
+    enabled: true
+    clients: labwork-service
+
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 15000

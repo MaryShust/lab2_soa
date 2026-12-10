@@ -34,10 +34,10 @@ public class GatewayService {
     private final HttpClient httpClient;
     private final ObjectMapper mapper;
 
-    public GatewayService(@Value("${services.labwork.url}") String labWorkUrl,
-                          @Value("${services.bars.url}") String barsUrl) {
-        this.labWorkUrl = trim(labWorkUrl);
-        this.barsUrl = trim(barsUrl);
+    public GatewayService(@Value("${services.gateway.url}") String gatewayUrl) {
+        String base = trim(gatewayUrl);
+        this.labWorkUrl = base;
+        this.barsUrl = base + "/bars";
         this.httpClient = insecureClient();
         this.mapper = new ObjectMapper()
                 .registerModule(new JavaTimeModule())

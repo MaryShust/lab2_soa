@@ -1,0 +1,280 @@
+====================================================================
+  LabWork SOA — РУЧНОЙ ЗАПУСК ПРОЕКТА (Windows / PowerShell)
+====================================================================
+
+Проект — многомодульный Maven (Java 11, Spring Boot 2.3.12, Spring Cloud
+Hoxton). Состоит из сервисов:
+  config-server   :8888   Config Service (native, classpath:/config)
+  eureka-server   :8761   Service Discovery
+  labwork-service :8081   «Вызываемый» сервис (REST + JPA + PostgreSQL)
+  bars-service    :8090   «Вызывающий» сервис (2 экземпляра: 8090 и 8091)
+  zuul-proxy      :8443   API Gateway (HTTPS, self-signed)
+  client          :8082   Веб-клиент (Thymeleaf)
+  haproxy         :8080   Балансировщик двух bars-service (опционально)
+
+Порядок запуска ВАЖЕН: БД -> config -> eureka -> labwork -> bars -> zuul
+-> client -> (haproxy). bars-service и zuul читают настройки из config-server
+и регистрируются в eureka, поэтому их запускать только после config+eureka.
+
+
+--------------------------------------------------------------------
+ 0. ПРЕДВАРИТЕЛЬНЫЕ ТРЕБОВАНИЯ
+--------------------------------------------------------------------
+Проверить, что установлено:
+
+  java -version        # нужна Java 11 (важно: Ribbon/Zuul требуют Boot 2.x)
+  mvn -version         # Apache Maven 3.8+
+  docker --version     # для PostgreSQL (или локальный PostgreSQL 16)
+
+Если Java не 11 — указать JAVA_HOME на JDK 11 перед запуском.
+
+
+--------------------------------------------------------------------
+ 1. ПОДНЯТЬ POSTGRESQL (БД soa, user postgres, пароль test)
+--------------------------------------------------------------------
+Проще всего через Docker (отдельный контейнер только для БД):
+
+  docker run -d --name lab3-postgres -p 5432:5432 `
+    -e POSTGRES_DB=soa -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=test `
+    postgres:16-alpine
+
+Проверка готовности:
+  docker exec lab3-postgres pg_isready -U postgres -d soa
+
+Если есть локальный PostgreSQL — просто создайте БД "soa" и пользователя
+postgres/test. Таблицы Hibernate создаст сам (ddl-auto=update).
+
+ВАЖНО: если контейнер уже запускался раньше и остался — используйте
+docker start lab3-postgres вместо docker run.
+
+
+--------------------------------------------------------------------
+ 2. СОБРАТЬ ВСЕ МОДУЛИ
+--------------------------------------------------------------------
+Из корня проекта (C:\Users\user\IdeaProjects\lab2_soa):
+
+  mvn -DskipTests clean package
+
+В каждом модуле появится target\<модуль>.jar. Артефакты:
+  config-server\target\config-server.jar
+  eureka-server\target\eureka-server.jar
+  labwork-service\target\labwork-service.jar
+  bars-service\target\bars-service.jar
+  zuul-proxy\target\zuul-proxy.jar
+  client\target\client.jar
+
+
+--------------------------------------------------------------------
+ 3. ЗАПУСК СЕРВИСОВ (каждый в ОТДЕЛЬНОМ окне терминала)
+--------------------------------------------------------------------
+Откройте НЕСКОЛЬКО окон PowerShell (или используйте `Start-Process`).
+Все команды запускать из корня проекта.
+
+--- 3.1. Config Server (:8888) — ПЕРВЫМ ---
+  java -jar config-server\target\config-server.jar
+
+  Проверка:
+    curl.exe http://localhost:8888/labwork-service/default
+    curl.exe http://localhost:8888/bars-service/default
+
+--- 3.2. Eureka Server (:8761) — ВТОРЫМ ---
+  java -jar eureka-server\target\eureka-server.jar
+
+  Проверка (в браузере или curl):
+    http://localhost:8761
+    curl.exe http://localhost:8761/eureka/apps
+
+--- 3.3. LabWork Service (:8081) ---
+По умолчанию берёт БД jdbc:postgresql://localhost:5432/soa (postgres/test).
+Если БД не по этим параметрам — задать переменные:
+
+  $env:DB_URL="jdbc:postgresql://localhost:5432/soa"
+  $env:DB_USER="postgres"
+  $env:DB_PASSWORD="test"
+  $env:CONFIG_SERVER_URL="http://localhost:8888"
+  $env:EUREKA_URL="http://localhost:8761/eureka/"
+  java -jar labwork-service\target\labwork-service.jar
+
+  Проверка:
+    curl.exe http://localhost:8081/actuator/health
+    curl.exe "http://localhost:8081/labworks?page=1&size=5"
+
+--- 3.4. Bars Service — ДВА экземпляра (:8090 и :8091) ---
+
+  Экземпляр 1 (окно A):
+    $env:SERVER_PORT="8090"
+    $env:CONFIG_SERVER_URL="http://localhost:8888"
+    $env:EUREKA_URL="http://localhost:8761/eureka/"
+    $env:BARS_DISCIPLINES="1,2,3"
+    java -jar bars-service\target\bars-service.jar
+
+  Экземпляр 2 (окно B):
+    $env:SERVER_PORT="8091"
+    $env:CONFIG_SERVER_URL="http://localhost:8888"
+    $env:EUREKA_URL="http://localhost:8761/eureka/"
+    $env:BARS_DISCIPLINES="1,2,3"
+    java -jar bars-service\target\bars-service.jar
+
+  Проверка (context-path /bars):
+    curl.exe http://localhost:8090/bars/actuator/health
+    curl.exe http://localhost:8091/bars/actuator/health
+
+--- 3.5. Zuul API Gateway (:8443, HTTPS) ---
+  $env:CONFIG_SERVER_URL="http://localhost:8888"
+  $env:EUREKA_URL="http://localhost:8761/eureka/"
+  $env:BARS_ROUTE_URI="http://localhost:8080"   # адрес HAProxy
+  $env:ZUUL_STRIP_PREFIX="false"
+  java -jar zuul-proxy\target\zuul-proxy.jar
+
+  Проверка (self-signed, потому -k):
+    curl.exe -k https://localhost:8443/actuator/health
+    curl.exe -k "https://localhost:8443/labworks?page=1&size=5"
+
+  ВНИМАНИЕ: если HAProxy не запущен (шаг 4), маршрут /bars/** работать не
+  будет. Маршрут /labworks/** работает через Eureka+Ribbon и без HAProxy.
+
+--- 3.6. Client (:8082) — ПОСЛЕДНИМ ---
+Ходит только на шлюз. По умолчанию https://localhost:8443 — совпадает
+с локальным zuul. Если шлюз на другом адресе:
+
+  $env:SERVICES_GATEWAY_URL="https://localhost:8443"
+  java -jar client\target\client.jar
+
+  Открыть в браузере: http://localhost:8082
+
+
+--------------------------------------------------------------------
+ 4. HAProxy (ОПЦИОНАЛЬНО, нужен для маршрута /bars/**)
+--------------------------------------------------------------------
+Штатный deploy\haproxy\haproxy.cfg рассчитан на docker-сеть и содержит
+имена bars-service-1 / bars-service-2. Для ЛОКАЛЬНОГО запуска нужен
+свой конфиг с localhost — создайте файл local-haproxy.cfg рядом:
+
+  global
+      maxconn 4096
+  defaults
+      mode    http
+      option  httplog
+      timeout connect 5s
+      timeout client  30s
+      timeout server  30s
+      retries 3
+  frontend bars_frontend
+      bind *:8080
+      default_backend bars_backend
+  backend bars_backend
+      balance roundrobin
+      option httpchk GET /bars/actuator/health
+      http-check expect status 200
+      server bars1 localhost:8090 check inter 5s fall 3 rise 2
+      server bars2 localhost:8091 check inter 5s fall 3 rise 2
+  frontend stats
+      bind *:8404
+      stats enable
+      stats uri /stats
+      stats refresh 10s
+
+Запуск HAProxy в Docker (Windows):
+
+  docker run -d --name lab3-haproxy -p 8080:8080 -p 8404:8404 `
+    -v "${PWD}\local-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro" `
+    haproxy:2.9-alpine
+
+  (host.docker.internal вместо localhost, если bars недоступны из контейнера:
+   замените в local-haproxy.cfg "localhost" на "host.docker.internal")
+
+  Статистика: http://localhost:8404/stats
+
+
+--------------------------------------------------------------------
+ 5. ПРОВЕРКА РАБОТОСПОСОБНОСТИ (через шлюз HTTPS :8443)
+--------------------------------------------------------------------
+
+# Создать лабораторную работу (ожидается 201)
+curl.exe -k -X POST "https://localhost:8443/labworks?name=LabIoT&x=10&y=20&minimal-point=5&personal-qualities-minimum=2&average-point=4.5&difficulty=NORMAL&author-name=Ivan&author-birthday=2000-01-01&author-height=180&author-weight=75&author-passport-id=AB123"
+
+# Список с сортировкой/фильтром/пагинацией
+curl.exe -k "https://localhost:8443/labworks?sort=name:asc&filter=difficulty:eq:INSANE&page=1&size=5"
+
+# Получить по id
+curl.exe -k "https://localhost:8443/labworks/1"
+
+# Операции bars (нужен HAProxy, шаг 4)
+curl.exe -k -X POST "https://localhost:8443/bars/discipline/1/labwork/1/add"
+curl.exe -k -X POST "https://localhost:8443/bars/labwork/1/difficulty/increase?steps-count=1"
+
+# Ошибка валидации (x>678, ожидается 400)
+curl.exe -k -X POST "https://localhost:8443/labworks?name=Bad&x=999&y=1&minimal-point=1&personal-qualities-minimum=1&average-point=1&difficulty=NORMAL"
+
+# Реестр Eureka
+curl.exe http://localhost:8761/eureka/apps
+
+
+--------------------------------------------------------------------
+ 6. АДРЕСА (локальный запуск)
+--------------------------------------------------------------------
+  Веб-клиент            http://localhost:8082
+  API Gateway (Zuul)    https://localhost:8443   (HTTPS, self-signed, -k)
+  Eureka                http://localhost:8761
+  Config Server         http://localhost:8888
+  labwork-service       http://localhost:8081
+  bars-service 1        http://localhost:8090/bars
+  bars-service 2        http://localhost:8091/bars
+  HAProxy               http://localhost:8080
+  HAProxy stats         http://localhost:8404/stats
+
+
+--------------------------------------------------------------------
+ 7. ОСТАНОВКА
+--------------------------------------------------------------------
+  - Каждый сервис: Ctrl+C в его окне терминала.
+  - PostgreSQL-контейнер:
+      docker stop lab3-postgres
+      docker rm   lab3-postgres        # удалить контейнер (данные в volume)
+  - HAProxy-контейнер:
+      docker stop lab3-haproxy
+      docker rm   lab3-haproxy
+
+
+--------------------------------------------------------------------
+ 8. ЧАСТЫЕ ПРОБЛЕМЫ
+--------------------------------------------------------------------
+* Порт занят (Address already in use) — завершить процесс:
+    Get-NetTCPConnection -LocalPort 8081 | Select-Object OwningProcess
+    Stop-Process -Id <PID>
+  (аналогично для любого занятого порта; остановить Docker-стек, если
+   запускаете локально: docker compose -p lab3 down)
+
+* labwork-service падает на старте — не запущен PostgreSQL или неверны
+  DB_URL/DB_USER/DB_PASSWORD.
+
+* bars/zuul стартуют, но клиент не видит сервисы — сначала ДОЛЖНЫ быть
+  подняты config-server (8888) и eureka-server (8761); подождать 10-30 c
+  до регистрации в Eureka.
+
+* 502/504 на /bars/** — не запущен HAProxy (шаг 4) или BARS_ROUTE_URI
+  указывает не туда.
+
+* HTTPS-предупреждение в браузере — нормально (self-signed сертификат
+  шлюза, keystore.p12 alias zuul, пароль changeit).
+
+
+--------------------------------------------------------------------
+ 9. БЫСТРАЯ АЛЬТЕРНАТИВА — ВСЁ ЧЕРЕЗ DOCKER
+--------------------------------------------------------------------
+Поднять/собрать весь стек одной командой (из корня проекта):
+
+  docker compose -p lab3 up -d --build
+
+Остановить:
+
+  docker compose -p lab3 down
+
+Внешние порты docker-версии отличаются (см. docker-compose.yml):
+  веб-клиент http://localhost:18082
+  шлюз       https://localhost:18443
+  eureka     http://localhost:18761
+  config     http://localhost:18888
+  haproxy    http://localhost:18405/stats
+
+====================================================================

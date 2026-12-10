@@ -1,7 +1,246 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="2d0f81cd-c255-4990-ad64-6598aaa97ee1" name="Changes" comment="" />
+    <list default="true" id="2d0f81cd-c255-4990-ad64-6598aaa97ee1" name="Changes" comment="n">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/BarsApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/JacksonProvider.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/client/LabWorkClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/client/LabWorkClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/config/ServiceConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/resource/BarsExceptionMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/resource/DifficultyResource.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/resource/DisciplineResource.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/resource/UpstreamExceptionMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/service/BarsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/service/BarsService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/service/DisciplineStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/service/DisciplineStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/java/inf_system/lab2/bars/service/LabWorkClientProducer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/webapp/WEB-INF/beans.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/src/main/webapp/WEB-INF/web.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars.war" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/beans.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/BarsApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/JacksonProvider.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/client/LabWorkClient$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/client/LabWorkClient$BadUpstreamRequestException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/client/LabWorkClient$NotFoundUpstreamException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/client/LabWorkClient$UpstreamFailureException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/client/LabWorkClient.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/client/LabWorkQueryBuilder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/config/ServiceConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/model/Coordinates.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/model/Difficulty.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/model/ErrorResponse.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/model/LabWork.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/model/Person.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/resource/BarsExceptionMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/resource/DifficultyResource.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/resource/DisciplineResource.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/resource/UpstreamExceptionMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/service/BarsService$BadRequestException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/service/BarsService$ConflictException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/service/BarsService$NotFoundException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/service/BarsService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/service/DisciplineStore.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/classes/inf_system/lab2/bars/service/LabWorkClientProducer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-annotations-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-core-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-databind-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-datatype-jsr310-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-jakarta-rs-base-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-jakarta-rs-json-provider-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jackson-module-jakarta-xmlbind-annotations-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jakarta.activation-api-2.1.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/bars/WEB-INF/lib/jakarta.xml.bind-api-4.0.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/BarsApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/JacksonProvider.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$BadUpstreamRequestException.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$BadUpstreamRequestException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$NotFoundUpstreamException.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$NotFoundUpstreamException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$UpstreamFailureException.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient$UpstreamFailureException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkQueryBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/client/LabWorkQueryBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/config/ServiceConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/Coordinates.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/Coordinates.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/Difficulty.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/Difficulty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/ErrorResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/ErrorResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/LabWork.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/LabWork.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/Person.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/model/Person.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/resource/BarsExceptionMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/resource/DifficultyResource.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/resource/DisciplineResource.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/resource/UpstreamExceptionMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService$BadRequestException.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService$BadRequestException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService$ConflictException.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService$ConflictException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService$NotFoundException.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService$NotFoundException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/BarsService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/DisciplineStore.class" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/DisciplineStore.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/classes/inf_system/lab2/bars/service/LabWorkClientProducer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/maven-archiver/pom.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bars-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bars-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/client/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/inf_system/lab2/client/service/GatewayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/inf_system/lab2/client/service/GatewayService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/ClientApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/ClientApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/ApiError.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/ApiError.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/Coordinates.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/Coordinates.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/Difficulty.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/Difficulty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/LabWork.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/LabWork.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/LabWorkForm.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/LabWorkForm.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/Person.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/model/Person.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/service/GatewayService$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/service/GatewayService$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/service/GatewayService$GatewayException.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/service/GatewayService$GatewayException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/service/GatewayService.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/service/GatewayService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/web/ClientController.class" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/classes/inf_system/lab2/client/web/ClientController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/client.jar" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/client.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/maven-archiver/pom.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/client/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/config/JpaProxyConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/model/Coordinates.java" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/model/Coordinates.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/model/LabWork.java" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/model/LabWork.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/model/Person.java" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/model/Person.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/query/CriteriaBuilderSupport.java" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/query/CriteriaBuilderSupport.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/service/LabWorkService.java" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/src/main/java/inf_system/lab2/labwork/service/LabWorkService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT.war" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/LabWorkServiceApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/config/JacksonConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/config/JpaProxyConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/dto/CoordinatesDto.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/dto/ErrorDto.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/dto/LabWorkDto.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/dto/PersonDto.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/exception/BadRequestException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/exception/NotFoundException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/model/Coordinates.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/model/Difficulty.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/model/LabWork.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/model/Person.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/CriteriaBuilderSupport$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/CriteriaBuilderSupport.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/FilterCondition.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/FilterField$FieldType.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/FilterField.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/FilterOperator.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/QueryParser.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/SortField.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/query/SortRule.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/repository/LabWorkRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/service/LabWorkService$LabWorkCreateCommand.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/service/LabWorkService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/web/GlobalExceptionHandler.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/classes/inf_system/lab2/labwork/web/LabWorkController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/HikariCP-6.3.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/angus-activation-2.0.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/antlr4-runtime-4.13.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/aspectjweaver-1.9.24.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/byte-buddy-1.17.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/checker-qual-3.49.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/classmate-1.7.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/hibernate-commons-annotations-7.0.3.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/hibernate-core-6.6.29.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/hibernate-validator-8.0.3.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/istack-commons-runtime-4.1.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jackson-annotations-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jackson-core-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jackson-databind-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jackson-datatype-jdk8-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jackson-datatype-jsr310-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jackson-module-parameter-names-2.19.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.activation-api-2.1.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.annotation-api-2.1.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.inject-api-2.0.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.persistence-api-3.1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.transaction-api-2.0.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.validation-api-3.0.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jakarta.xml.bind-api-4.0.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jandex-3.2.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jaxb-core-4.0.5.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jaxb-runtime-4.0.5.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jboss-logging-3.6.1.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/jul-to-slf4j-2.0.17.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/log4j-api-2.24.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/log4j-to-slf4j-2.24.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/logback-classic-1.5.18.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/logback-core-1.5.18.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/micrometer-commons-1.15.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/micrometer-observation-1.15.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/postgresql-42.7.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/slf4j-api-2.0.17.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/snakeyaml-2.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-aop-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-aspects-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-beans-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-autoconfigure-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-data-jpa-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-jdbc-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-json-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-logging-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-validation-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-boot-starter-web-3.5.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-context-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-core-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-data-commons-3.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-data-jpa-3.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-expression-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-jcl-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-jdbc-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-orm-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-tx-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-web-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/spring-webmvc-6.2.11.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/tomcat-embed-el-10.1.46.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/ROOT/WEB-INF/lib/txw2-4.0.5.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/LabWorkServiceApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/LabWorkServiceApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/config/JacksonConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/config/JacksonConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/config/JpaProxyConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/CoordinatesDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/CoordinatesDto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/ErrorDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/ErrorDto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/LabWorkDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/LabWorkDto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/PersonDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/dto/PersonDto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/exception/BadRequestException.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/exception/BadRequestException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/exception/NotFoundException.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/exception/NotFoundException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/Coordinates.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/Coordinates.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/Difficulty.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/Difficulty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/LabWork.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/LabWork.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/Person.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/model/Person.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/CriteriaBuilderSupport$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/CriteriaBuilderSupport$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/CriteriaBuilderSupport.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/CriteriaBuilderSupport.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterCondition.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterCondition.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterField$FieldType.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterField$FieldType.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterField.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterField.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterOperator.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/FilterOperator.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/QueryParser.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/QueryParser.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/SortField.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/SortField.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/SortRule.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/query/SortRule.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/repository/LabWorkRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/repository/LabWorkRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/service/LabWorkService$LabWorkCreateCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/service/LabWorkService$LabWorkCreateCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/service/LabWorkService.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/service/LabWorkService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/web/GlobalExceptionHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/web/GlobalExceptionHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/web/LabWorkController.class" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/classes/inf_system/lab2/labwork/web/LabWorkController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/maven-archiver/pom.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/labwork-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/labwork-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task.txt" beforeDir="false" afterPath="$PROJECT_DIR$/task.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -9,6 +248,9 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="3KmABtYnt2rq65PZdisovKd1GlT" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
@@ -20,9 +262,23 @@
   "keyToString": {
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "onboarding.tips.debug.path": "C:/Users/user/Downloads/se-itmo-embedded-systems-main/se-itmo-embedded-systems-main/lab2_soa/src/Main.java"
+    "last_opened_file_path": "C:/Users/user/IdeaProjects/lab2_soa",
+    "onboarding.tips.debug.path": "C:/Users/user/Downloads/se-itmo-embedded-systems-main/se-itmo-embedded-systems-main/lab2_soa/src/Main.java",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\user\IdeaProjects\lab2_soa" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn clean package" />
+    </option>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -32,7 +288,28 @@
       <option name="presentableId" value="Default" />
       <updated>1792152240119</updated>
     </task>
+    <task id="LOCAL-00001" summary="n">
+      <option name="closed" value="true" />
+      <created>1792532185625</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1792532185625</updated>
+    </task>
+    <task id="LOCAL-00002" summary="n">
+      <option name="closed" value="true" />
+      <created>1796140979507</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796140979507</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="n" />
+    <option name="LAST_COMMIT_MESSAGE" value="n" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

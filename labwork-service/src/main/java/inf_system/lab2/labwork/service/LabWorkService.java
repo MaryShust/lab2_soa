@@ -14,21 +14,22 @@ import inf_system.lab2.labwork.query.FilterCondition;
 import inf_system.lab2.labwork.query.QueryParser;
 import inf_system.lab2.labwork.query.SortRule;
 import inf_system.lab2.labwork.repository.LabWorkRepository;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Order;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import javax.persistence.TypedQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Order;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class LabWorkService {
@@ -73,10 +74,9 @@ public class LabWorkService {
         TypedQuery<LabWork> query = entityManager.createQuery(cq);
         query.setFirstResult((pageNumber - 1) * pageSize);
         query.setMaxResults(pageSize);
-        return query.getResultList().stream().map(this::toDto).toList();
+        return query.getResultList().stream().map(this::toDto).collect(Collectors.toList());
     }
 
-    @Transactional(readOnly = true)
     public LabWorkDto getById(Long id) {
         validateId(id);
         LabWork entity = repository.findById(id)
@@ -112,7 +112,7 @@ public class LabWorkService {
         repository.deleteById(id);
     }
 
-    @Transactional(readOnly = true)
+
     public LabWorkDto getWithMinimalAuthor() {
         List<LabWork> all = repository.findAll();
         LabWork best = null;
@@ -140,7 +140,7 @@ public class LabWorkService {
                 .count();
     }
 
-    @Transactional(readOnly = true)
+
     public List<LabWorkDto> getWithMinimalPointGreaterThan(Double value) {
         if (value == null) {
             throw new BadRequestException("Заданное значение не является допустимым");
@@ -148,7 +148,7 @@ public class LabWorkService {
         return repository.findAll().stream()
                 .filter(lw -> lw.getMinimalPoint() != null && lw.getMinimalPoint() > value)
                 .map(this::toDto)
-                .toList();
+                .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
@@ -202,20 +202,87 @@ public class LabWorkService {
         return dto;
     }
 
-    public record LabWorkCreateCommand(
-            String name,
-            Double x,
-            Double y,
-            Double minimalPoint,
-            Double personalQualitiesMinimum,
-            Double averagePoint,
-            Difficulty difficulty,
-            String authorName,
-            LocalDate authorBirthday,
-            Long authorHeight,
-            Double authorWeight,
-            String authorPassportID
-    ) {
+    public static class LabWorkCreateCommand {
+
+        private final String name;
+        private final Double x;
+        private final Double y;
+        private final Double minimalPoint;
+        private final Double personalQualitiesMinimum;
+        private final Double averagePoint;
+        private final Difficulty difficulty;
+        private final String authorName;
+        private final LocalDate authorBirthday;
+        private final Long authorHeight;
+        private final Double authorWeight;
+        private final String authorPassportID;
+
+        public LabWorkCreateCommand(String name, Double x, Double y, Double minimalPoint,
+                                    Double personalQualitiesMinimum, Double averagePoint,
+                                    Difficulty difficulty, String authorName, LocalDate authorBirthday,
+                                    Long authorHeight, Double authorWeight, String authorPassportID) {
+            this.name = name;
+            this.x = x;
+            this.y = y;
+            this.minimalPoint = minimalPoint;
+            this.personalQualitiesMinimum = personalQualitiesMinimum;
+            this.averagePoint = averagePoint;
+            this.difficulty = difficulty;
+            this.authorName = authorName;
+            this.authorBirthday = authorBirthday;
+            this.authorHeight = authorHeight;
+            this.authorWeight = authorWeight;
+            this.authorPassportID = authorPassportID;
+        }
+
+        public String name() {
+            return name;
+        }
+
+        public Double x() {
+            return x;
+        }
+
+        public Double y() {
+            return y;
+        }
+
+        public Double minimalPoint() {
+            return minimalPoint;
+        }
+
+        public Double personalQualitiesMinimum() {
+            return personalQualitiesMinimum;
+        }
+
+        public Double averagePoint() {
+            return averagePoint;
+        }
+
+        public Difficulty difficulty() {
+            return difficulty;
+        }
+
+        public String authorName() {
+            return authorName;
+        }
+
+        public LocalDate authorBirthday() {
+            return authorBirthday;
+        }
+
+        public Long authorHeight() {
+            return authorHeight;
+        }
+
+        public Double authorWeight() {
+            return authorWeight;
+        }
+
+        public String authorPassportID() {
+            return authorPassportID;
+        }
+
         public boolean hasAuthor() {
             return authorName != null || authorBirthday != null || authorHeight != null
                     || authorWeight != null || authorPassportID != null;

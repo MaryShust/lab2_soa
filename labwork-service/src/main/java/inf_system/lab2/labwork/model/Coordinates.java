@@ -1,7 +1,7 @@
 package inf_system.lab2.labwork.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
+import javax.persistence.Column;
+import javax.persistence.Embeddable;
 
 import java.util.Objects;
 
@@ -43,9 +43,10 @@ public class Coordinates {
         if (this == o) {
             return true;
         }
-        if (!(o instanceof Coordinates that)) {
+        if (!(o instanceof Coordinates)) {
             return false;
         }
+        Coordinates that = (Coordinates) o;
         return Objects.equals(x, that.x) && Objects.equals(y, that.y);
     }
 

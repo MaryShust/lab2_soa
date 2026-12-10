@@ -1,0 +1,3532 @@
+--- PAGE 1 ---
+Сервис-ориентированная 
+архитектура
+лектор – Цопа Е.А.
+2024/25 уч. год
+1
+
+
+===== PAGE BREAK =====
+
+--- PAGE 2 ---
+1. Введение
+2
+
+
+===== PAGE BREAK =====
+
+--- PAGE 3 ---
+Контекст проблемы
+Современные 
+информационные 
+системы:
+●
+Сложные.
+●
+Распределённые и 
+гетерогенные.
+●
+Часто используют 
+“зоопарк” технологий.
+●
+Имеют длительный 
+жизненный цикл.
+●
+Бизнес-требования 
+часто меняются.
+3
+
+
+===== PAGE BREAK =====
+
+--- PAGE 4 ---
+“Монолитная” архитектура
+4
+
+
+===== PAGE BREAK =====
+
+--- PAGE 5 ---
+Сервис-ориентированная архитектура (1)
+5
+
+
+===== PAGE BREAK =====
+
+--- PAGE 6 ---
+Сервис-ориентированная архитектура (2)
+Приложение делится на модули – сервисы.
+Сервисы:
+●Изолированы друг от друга.
+●Обладают слабой связанностью (low coupling).
+●Заменяемы.
+●Общаются по стандартизированным протоколам.
+●Нет никакого индустриального стандарта – 
+можно использовать любые технологии.
+6
+
+
+===== PAGE BREAK =====
+
+--- PAGE 7 ---
+Принципы SOA (1)
+●Standardized Contract – интерфейсы 
+взаимодействия должны быть чётко 
+специфицированы.
+●Reference Autonomy – взаимосвязи между 
+сервисами должны быть сведены к минимуму.
+●Location Transparency – то, где физически 
+располагается сервис, не должно иметь значения 
+при взаимодействии с ним.
+●Longevity – сервисы должны разрабатываться с 
+учётом возможности их длительного 
+использования.
+7
+
+
+===== PAGE BREAK =====
+
+--- PAGE 8 ---
+Принципы SOA (2)
+●Abstraction – внутренняя логика сервиса должна 
+быть скрыта от клиента.
+●Autonomy – сервисы должны самостоятельно 
+контролировать собственную функциональность.
+●Statelessness – сервис не должен сохранять 
+состояние между обращениями к нему.
+●Granularity – сервис должен реализовывать чётко 
+специфицированный и логически обоснованный 
+набор функций.
+●Normalization – сервисы должны быть 
+декомпозированы и нормализованы, чтобы 
+минимизировать избыточность.
+8
+
+
+===== PAGE BREAK =====
+
+--- PAGE 9 ---
+Принципы SOA (3)
+●Composability – функциональность сервиса может 
+строиться на базе функциональности других 
+сервисов.
+●Discovery – сервисы должны сопровождаться 
+метаданными, позволяющими эффективно 
+идентифицировать и использовать их.
+●Reusability – логика приложения разбивается на 
+локальные сервисы, что позволяет повторно 
+использовать код.
+●Encapsulation – в сервисы можно “оборачивать” 
+функциональность приложений, построенных по 
+принципам, отличным от SOA.
+9
+
+
+===== PAGE BREAK =====
+
+--- PAGE 10 ---
+Структура приложения
+Любая SOA-система состоит из трёх видов “блоков”:
+●Поставщик (service provider).
+●Брокер (broker) / реестр (registry) / репозиторий 
+(repository).
+●Потребитель (requester / 
+consumer).
+10
+
+
+===== PAGE BREAK =====
+
+--- PAGE 11 ---
+Подходы к реализации, стандарты и 
+протоколы
+Тысячи их (SOA – это не только веб-сервисы!):
+●Веб-сервисы на базе WSDL и SOAP.
+●Системы обмена сообщениями (JMS, 
+ActiveMQ / RabbitMQ).
+●RESTful HTTP.
+●WCF (by M$).
+●Apache Thrift.
+●gRPC (by Google).
+●Микросервисы.
+11
+
+
+===== PAGE BREAK =====
+
+--- PAGE 12 ---
+Pros & Cons
+Достоинства:
+●
+Декомпозиция модулей.
+●
+Можно использовать в разных модулях разные технологии.
+●
+Можно модернизировать модули независимо друг от друга.
+●
+(Теоретически) лучшая масштабируемость.
+●
+Удобная интеграция “из коробки”.
+Недостатки:
+●
+Усложнение архитектуры.
+●
+Система теряет целостность.
+●
+Сложнее тестировать.
+●
+Сложнее поддерживать.
+12
+
+
+===== PAGE BREAK =====
+
+--- PAGE 13 ---
+2. Веб-сервисы
+13
+
+
+===== PAGE BREAK =====
+
+--- PAGE 14 ---
+Что такое веб-сервис
+●Сервис, реализуемый одним устройством и 
+используемый другими устройствами, 
+взаимодействующими с первым через 
+интернет.
+●Приложение, запущенное на 
+ЭВМ, “слушающее” запросы 
+на определённом порту 
+и возвращающее в ответ 
+на них статический или 
+динамический контент.
+14
+
+
+===== PAGE BREAK =====
+
+--- PAGE 15 ---
+Особенности веб-сервисов
+●“Жёсткой” спецификации нет.
+●Зато есть общие подходы к реализации.
+●Практически любое веб-приложение подходит 
+под определение веб-сервиса.
+●В общем случае, веб-сервис более 
+специализирован по сравнению с веб-
+приложением. 
+15
+
+
+===== PAGE BREAK =====
+
+--- PAGE 16 ---
+Какие бывают веб-сервисы
+●AJAX.
+●RESTful.
+●Использующие языки спецификации веб-
+сервисов (WSDL, JSON-RPC etc).
+●Стандартизированные W3C (на базе SOAP).
+●Сервис может относиться сразу к 
+нескольким категориям!
+16
+
+
+===== PAGE BREAK =====
+
+--- PAGE 17 ---
+AJAX
+17
+
+
+===== PAGE BREAK =====
+
+--- PAGE 18 ---
+RESTful Web Services (1)
+Веб-сервисы, построенные на основе 
+идеологии REST:
+●Идеология предложена Роем Филдингом 
+(Roy Fielding) в 2000 г.
+●Официального стандарта нет.
+●Обычно строится “поверх” протокола http.
+18
+
+
+===== PAGE BREAK =====
+
+--- PAGE 19 ---
+RESTful Web Services (2)
+Ключевая идея – каждый запрос клиента содержит в 
+себе исчерпывающую информацию о желаемом 
+ответе сервера.
+Особенности:
+●Сервисы оперируют ресурсами (resource).
+●На ресурсы указывают URI.
+●Тип операции определяется методом http.
+●В ответ на запрос сервис может возвращать 
+“полезную нагрузку” (payload).
+●Состояние не сохраняется (statelessness).
+19
+
+
+===== PAGE BREAK =====
+
+--- PAGE 20 ---
+Пример
+20
+
+
+===== PAGE BREAK =====
+
+--- PAGE 21 ---
+Преимущества подхода
+●Эффективное взаимодействие компонентов 
+системы.
+●Масштабируемость.
+●Надёжность.
+●Простые и унифицированные интерфейсы.
+●Возможность ограничения доступа к 
+отдельным сервисам без остановки всей 
+системы.
+21
+
+
+===== PAGE BREAK =====
+
+--- PAGE 22 ---
+Языки спецификации веб-сервисов
+●Их много.
+●Позволяют декларативно описать, что 
+“умеет” веб-сервис.
+●Существуют как для RESTful, так и для SOAP.
+●Могут быть использованы для построения 
+реестров веб-сервисов.
+●Могут быть использованы для 
+автогенерации кода сервиса и / или клиента.
+22
+
+
+===== PAGE BREAK =====
+
+--- PAGE 23 ---
+Пример WSDL
+23
+<definitions name="HelloService"
+   targetNamespace="http://www.examples.com/wsdl/HelloService.wsdl"
+   xmlns="http://schemas.xmlsoap.org/wsdl/"
+   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+   xmlns:tns="http://www.examples.com/wsdl/HelloService.wsdl"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <message name="getTermRequest">
+       <part name="term" type="xs:string"/>
+   </message>
+   <message name="getTermResponse">
+       <part name="value" type="xs:string"/>
+   </message>
+   <portType name="glossaryTerms">
+       <operation name="getTerm">
+           <input message="getTermRequest"/>
+           <output message="getTermResponse"/>
+       </operation>
+   </portType>
+   (...)
+</definitions>
+
+
+===== PAGE BREAK =====
+
+--- PAGE 24 ---
+SOAP
+●Позволяет специфицировать интерфейсы 
+веб-сервисов.
+●Предложен в 1998 г. для сервисов Microsoft.
+●Изначально расшифровывался как Simple 
+Object Access Protocol, сейчас не 
+расшифровывается никак. 
+●Стандартизирован W3C в 2003 г.
+24
+
+
+===== PAGE BREAK =====
+
+--- PAGE 25 ---
+Особенности SOAP
+●Основан на XML, является расширением 
+стандарта XML-RPC.
+●Обычно работает “поверх” http.
+●Обычно используется совместно с 
+дескрипторами веб-сервисов.
+25
+
+
+===== PAGE BREAK =====
+
+--- PAGE 26 ---
+SOAP vs RESTful
+26
+
+
+===== PAGE BREAK =====
+
+--- PAGE 27 ---
+SOAP: пример запроса
+27
+
+
+===== PAGE BREAK =====
+
+--- PAGE 28 ---
+SOAP: пример ответа
+28
+
+
+===== PAGE BREAK =====
+
+--- PAGE 29 ---
+Преимущества подхода
+●Есть чёткая спецификация.
+●Есть готовые инфраструктурные 
+решения.
+●Удобен для RPC-систем.
+29
+
+
+===== PAGE BREAK =====
+
+--- PAGE 30 ---
+3. RESTful Web Services
+30
+
+
+===== PAGE BREAK =====
+
+--- PAGE 31 ---
+Особенности подхода
+●RESTful – идеология, а не стандарт.
+●Любой обработчик запросов, 
+соответствующий идеологии, можно 
+считать RESTful веб-сервисом.
+●Можно использовать универсальные 
+технологии (сервлеты, php-скрипты и т.д.).
+●Есть специально предназначенные 
+фреймворки.
+31
+
+
+===== PAGE BREAK =====
+
+--- PAGE 32 ---
+Взаимодействие с ресурсом
+●На ресурс указывает URI.
+●Два вида ресурсов:
+○Осуществляющие манипуляции с 
+данными.
+○Выполняющие какие-либо операции.
+32
+
+
+===== PAGE BREAK =====
+
+--- PAGE 33 ---
+Интерпретация методов HTTP
+33
+Метод
+Ресурс, манипулирующий данными
+https://api.example.com/collec
+tion
+Ресурс, выполняющий операции
+https://api.example.com/cluster
+s/1234/create-vm
+POST
+Загружает объект из тела запроса на 
+ресурс
+Вызывает операцию, интерфейс к 
+которой предоставляет ресурс
+GET
+Возвращает объект в теле ответа
+Возвращает статус асинхронной 
+операции в теле ответа
+PUT
+Обновляет какую-либо часть 
+содержимого ресурса в соответствии 
+с данными в теле запроса
+DELETE
+Удаляет содержимое ресурса. 
+Последующий запрос GET вернёт 
+HTTP 404.
+Отменяет асинхронную операцию
+
+
+===== PAGE BREAK =====
+
+--- PAGE 34 ---
+RESTful Naming Conventions (1)
+Требований нет, есть рекомендации.
+●URL формируются иерархически.
+●Управляемые сущности именуются во 
+множественном числе.
+●Обращение без параметра возвращает 
+массив объектов.
+●Обращение с ИД возвращает конкретный 
+объект.
+34
+
+
+===== PAGE BREAK =====
+
+--- PAGE 35 ---
+RESTful Naming Conventions (2)
+●Получить список поставщиков:
+GET http://www.example.com/customers
+●Добавить нового поставщика:
+POST http://www.example.com/customers
+●Получить поставщика с ИД=12345:
+GET http://www.example.com/customers/12345
+●Обновить данные о поставщике с ИД=12345:
+PUT http://www.example.com/customers/12345
+●Получить все заказы поставщика с ИД=12345:
+GET http://www.example.com/customers/
+12345/orders
+35
+
+
+===== PAGE BREAK =====
+
+--- PAGE 36 ---
+RESTful Naming Conventions (3)
+●Сложносоставные слова рекомендуется 
+заменять иерархией.
+●Если без них всё-таки не обойтись, 
+использовать snake-case (или hyphen-case, 
+но не camel-case).
+●Семантика осуществляемого действия 
+располагается в методе, а не в URL.
+36
+
+
+===== PAGE BREAK =====
+
+--- PAGE 37 ---
+RESTful Naming Conventions (4)
+●Совсем плохо:
+GET http://www.example.com
+/getAllInvoicesForCustomer/12345
+●Всё ещё плохо:
+GET http://www.example.com
+/get-all-invoices-for-customer/12345
+●Уже лучше:
+GET http://www.example.com
+/customers/12345/get-all-invoices
+●Совсем хорошо:
+GET http://www.example.com
+/customers/12345/invoices
+37
+
+
+===== PAGE BREAK =====
+
+--- PAGE 38 ---
+Веб-сервис на базе сервлета
+@WebServlet(value=”/customers”)
+public class CustomerService extends HttpServlet {
+    // Return all customers
+    @Override
+    public void doGet(...) {...}
+    // Create new customer      
+    @Override
+    public void doPost(...) {...}
+    // Update existing customer
+    @Override
+    public void doPut (...) {...}
+    (...)
+}
+38
+
+
+===== PAGE BREAK =====
+
+--- PAGE 39 ---
+OpenAPI
+●Формализованная
+спецификация для 
+описания и разработки 
+REST API.
+●Разрабатывается с 2010 г., раньше называлась 
+Swagger Speciﬁcation и была частью проекта 
+Swagger Framework.
+●Разработка спонсируется Linux Foundation.
+●Не привязана к конкретной платформе и языку 
+программирования.
+●Может быть использована вне протокола HTTP.
+39
+
+
+===== PAGE BREAK =====
+
+--- PAGE 40 ---
+Спецификация сервиса в OpenAPI
+●Описание сервиса – файл JSON или YAML.
+●Набор доступных элементов определяется 
+схемой.
+●Обязательные элементы описания сервиса 
+– openapi, info и хотя бы один из 
+элементов paths, components или 
+webhooks.
+●Также часто используются элементы 
+parameters, responses и security.
+40
+
+
+===== PAGE BREAK =====
+
+--- PAGE 41 ---
+Структура документа OpenAPI
+41
+
+
+===== PAGE BREAK =====
+
+--- PAGE 42 ---
+Пример спецификации сервиса
+paths:
+    /pets:
+        get:
+            summary: List all pets
+            operationId: listPets
+            tags:
+                - pets
+            parameters:
+                - name: limit
+                in: query
+                description: How many items to return at one time (max 100)
+                required: false
+                schema:
+                    type: integer
+                    format: int32
+            responses:
+                '200':
+                description: An paged array of pets
+                headers:
+                    x-next:
+                        description: A link to the next page of responses
+                        schema:
+                            type: string
+                content:
+                    application/json:    
+                        schema:
+                            $ref: "#/components/schemas/Pets"
+            default:
+                description: unexpected error
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/Error"
+42
+
+
+===== PAGE BREAK =====
+
+--- PAGE 43 ---
+Пример спецификации сервиса
+(расшифровка)
+●/pets – конечная точка (endpoint) path.
+●get – метод HTTP.
+●parameters – список параметров 
+конечной точки.
+●responses – список ответов на запрос.
+●200 – HTTP-код статуса.
+●$ref – ссылка на другую часть реализации, 
+где определяется ответ.
+43
+
+
+===== PAGE BREAK =====
+
+--- PAGE 44 ---
+Swagger Framework
+●После выделения OpenAPI в 
+отдельный проект – набор 
+инструментов для описания и 
+разработки REST API.
+●По-прежнему тесно связан с OpenAPI на уровне 
+спецификации и поддерживаемых форматов 
+описания сервисов.
+●Может быть использован при разработке 
+сервисов, взаимодействии с API и 
+документировании сервисов.
+44
+
+
+===== PAGE BREAK =====
+
+--- PAGE 45 ---
+Использование Swagger
+●Разработка сервисов – автоматическая 
+генерация документов OpenAPI по коду 
+сервисов или генерация стабов сервисов по 
+спецификации API с помощью Swagger Codegen.
+●Взаимодействие с API – автоматическая 
+генерация клиентских SDK по спецификации 
+сервиса.
+●Документирование сервисов – возможность 
+взаимодействия с сервисом с помощью Swagger 
+UI.
+45
+
+
+===== PAGE BREAK =====
+
+--- PAGE 46 ---
+Утилиты в составе Swagger Framework
+●Swagger Editor – редактор для создания 
+спецификаций в формате OpenAPI.
+●Swagger UI – утилита для визуализации 
+спецификации OpenAPI в виде интерактивного 
+UI.
+●Swagger Codegen – утилита, позволяющая 
+сгенерировать стаб реализации сервиса по 
+спецификации API.
+46
+
+
+===== PAGE BREAK =====
+
+--- PAGE 47 ---
+Swagger Editor
+47
+
+
+===== PAGE BREAK =====
+
+--- PAGE 48 ---
+Swagger UI
+48
+
+
+===== PAGE BREAK =====
+
+--- PAGE 49 ---
+Swagger Codegen
+49
+
+
+===== PAGE BREAK =====
+
+--- PAGE 50 ---
+HATEOAS
+●Hypermedia as the Engine of Application State – 
+архитектурный принцип, накладывающий ряд 
+дополнительных ограничений на REST-приложения.
+●Основан на концепции гипермедиа.
+●Основной принцип – клиенту не требуется заранее 
+знать, как взаимодействовать с сервисом за 
+пределами гипермедиа.
+●В отличие от SOA, нет обязательного заранее 
+определённого протокола взаимодействия клиента 
+с сервисом.
+50
+
+
+===== PAGE BREAK =====
+
+--- PAGE 51 ---
+Алгоритм работы HATEOAS
+1. REST-клиент обращается к фиксированному 
+URL.
+2. Все последующие действия определяются “по 
+ходу работы” из возвращаемых сервисом 
+ресурсов.
+3. Типы ресурсов, представления и их связи 
+стандартизированы.
+51
+
+
+===== PAGE BREAK =====
+
+--- PAGE 52 ---
+Пример реализации HATEOAS (1)
+Запрос состояния счёта:
+GET /accounts/12345 HTTP/1.1
+Host: bank.example.com
+Accept: application/xml
+...
+52
+
+
+===== PAGE BREAK =====
+
+--- PAGE 53 ---
+Пример реализации HATEOAS (2)
+Ответ сервера:
+53
+
+
+===== PAGE BREAK =====
+
+--- PAGE 54 ---
+Пример реализации HATEOAS (3)
+Ответ сервера в случае отрицательного баланса:
+54
+
+
+===== PAGE BREAK =====
+
+--- PAGE 55 ---
+4. JAX-RS
+55
+
+
+===== PAGE BREAK =====
+
+--- PAGE 56 ---
+JAX-RS
+●Спецификация API для разработки веб-
+сервисов.
+●Аббревиатура от Jakarta RESTful Web Services.
+●Разработана в составе проекта Apache 
+Jakarta.
+●Включена в специфика-
+ции Java SE 7+ 
+и Java EE 6+.
+●Есть эталонная реализа-
+ция – Jersey.
+56
+
+
+===== PAGE BREAK =====
+
+--- PAGE 57 ---
+Особенности JAX-RS
+●Позволяет создавать REST API к 
+компонентам с помощью аннотаций.
+●Часть Jakarta EE – работает на любом 
+сервере приложений.
+●Внутри сервисов доступны API всех 
+компонентов Jakarta EE.
+●Аннотации можно применять внутри 
+любых компонентов.
+57
+
+
+===== PAGE BREAK =====
+
+--- PAGE 58 ---
+Аннотации JAX-RS
+●@Path – путь (URL) к ресурсу или методу.
+●@GET, @PUT, @POST, @DELETE и @HEAD – 
+метод HTTP-запроса, который будет 
+обработан ресурсом.
+●@Produces – тип возвращаемого контента 
+(text/html etc).
+●@Consumes – тип обрабатываемого 
+контента (text/json etc).
+58
+
+
+===== PAGE BREAK =====
+
+--- PAGE 59 ---
+Вспомогательные аннотации JAX-RS (1)
+●@PathParam – отображает элемент 
+иерархии URL на параметр метода.
+●@QueryParam – отображает параметр из 
+URL на параметр метода.
+●@MatrixParam – отображает матричный 
+параметр HTTP-запроса на параметр 
+метода.
+●@HeaderParam – отображает заголовок 
+HTTP-запроса на параметр метода.
+59
+
+
+===== PAGE BREAK =====
+
+--- PAGE 60 ---
+Вспомогательные аннотации JAX-RS (2)
+●@CookieParam – отображает cookie на 
+параметр метода.
+●@FormParam – отображает параметр POST-
+запроса на параметр метода.
+●@DefaultValue – определяет значение по 
+умолчанию для параметра метода.
+●@Context – позволяет получить контекстно-
+связанный объект (например, @Context 
+HttpServletRequest request).
+60
+
+
+===== PAGE BREAK =====
+
+--- PAGE 61 ---
+Пример сервиса JAX-RS (1)
+61
+
+
+===== PAGE BREAK =====
+
+--- PAGE 62 ---
+Пример сервиса JAX-RS (2)
+62
+
+
+===== PAGE BREAK =====
+
+--- PAGE 63 ---
+Пример клиента JAX-RS (1)
+63
+
+
+===== PAGE BREAK =====
+
+--- PAGE 64 ---
+Пример клиента JAX-RS (2)
+64
+
+
+===== PAGE BREAK =====
+
+--- PAGE 65 ---
+JAX-RS: разработка сервиса
+Порядок действий:
+1. Создаём проект (в случае Maven можно 
+использовать архетип 
+maven-archetype-webapp).
+2. Добавляем зависимости JAX-RS (если версия 
+JDK < 7).
+3. Создаём описание представления ресурса 
+(например, с помощью JAXB).
+4. Создаём ресурс REST (сам веб-сервис).
+5. Регистрируем ресурс.
+65
+
+
+===== PAGE BREAK =====
+
+--- PAGE 66 ---
+JAX-RS: описание представления ресурса
+●Опционально – в принципе, можем передавать что 
+угодно.
+●В каноничном варианте реализуется с помощью 
+аннотаций JAXB – @XmlRootElement, 
+@XmlAttribute, @XmlElement и т.д.
+66
+
+
+===== PAGE BREAK =====
+
+--- PAGE 67 ---
+Описание представления ресурса
+(...)
+@XmlRootElement(name = "student")
+@XmlAccessorType(XmlAccessType.FIELD)
+public class Student {
+    @XmlAttribute
+    private Integer id;
+     
+    @XmlElement
+    private String name;
+    (...)
+}
+67
+
+
+===== PAGE BREAK =====
+
+--- PAGE 68 ---
+Описание представления коллекции
+(...)
+@XmlRootElement(name = "student")
+@XmlAccessorType(XmlAccessType.FIELD)
+public class Configurations {
+    @XmlAttribute
+    private Integer size;
+     
+    @XmlElement
+    private List<Student> students;
+    (...)
+}
+68
+
+
+===== PAGE BREAK =====
+
+--- PAGE 69 ---
+Ещё один пример сервиса (1)
+@Path("/students")
+@Produces("application/xml")
+public class StudentResource {
+    @GET
+    public Students getStudents() {          
+        List<Student> list =
+            StudentDB.getAllStudents();          
+        Students s = new Students();
+        students.setStudents(list);
+        return students;
+    }
+69
+
+
+===== PAGE BREAK =====
+
+--- PAGE 70 ---
+Ещё один пример сервиса (2)
+    @GET
+    @Path("/{id}")
+    public Response getStudentById(
+        @PathParam("id") Integer id){
+        Student s = StudentDB.getStudent(id);         
+        if(s == null) {
+            Return Response.status(NOT_FOUND)
+                           .build();
+        } else {          
+            return Response.status(OK).entity(s)
+                           .build();
+    }
+(...)
+}
+70
+
+
+===== PAGE BREAK =====
+
+--- PAGE 71 ---
+Регистрация сервиса (1)
+(...)
+@ApplicationPath("/student-management")
+public class StudentApplication 
+                   extends Application { 
+    private Set<Object> singletons = 
+        new HashSet<Object>();
+    public StudentApplication() {
+        singletons.add(
+                  new StudentResource());
+     }
+71
+
+
+===== PAGE BREAK =====
+
+--- PAGE 72 ---
+Регистрация сервиса (2)
+   private Set<Class<?>> empty = 
+                new HashSet<Class<?>>(); 
+   @Override
+   public Set<Class<?>> getClasses() {
+      return empty;
+   } 
+   @Override
+   public Set<Object> getSingletons() {
+      return singletons;
+   }
+}
+72
+
+
+===== PAGE BREAK =====
+
+--- PAGE 73 ---
+5. RESTful@Spring
+73
+
+
+===== PAGE BREAK =====
+
+--- PAGE 74 ---
+RESTful-сервисы на Spring WebMVC
+●Spring Web MVC – “базовый” фреймворк в 
+составе Spring для разработки веб-
+приложений.
+●Универсальный, на клиентской стороне 
+интегрируется с популярными JS-
+фреймворками.
+●Удобен и для 
+разработки 
+веб-сервисов.
+74
+
+
+===== PAGE BREAK =====
+
+--- PAGE 75 ---
+Архитектура Spring MVC (1)
+75
+
+
+===== PAGE BREAK =====
+
+--- PAGE 76 ---
+Из чего состоит приложение
+●Model – инкапсулирует данные 
+приложения (состоят из POJO или бинов).
+●View – отвечает за отображение данных 
+модели.
+●Controller – обрабатывает запрос 
+пользователя, создаёт соответствующую 
+модель и передаёт её для отображения в 
+представление.
+76
+
+
+===== PAGE BREAK =====
+
+--- PAGE 77 ---
+Dispatcher Servlet
+●Обрабатывает все запросы и формирует 
+ответы на них.
+●Связывает между собой все элементы 
+архитектуры Spring MVC.
+●Обычный сервлет – конфигурируется в 
+web.xml.
+77
+
+
+===== PAGE BREAK =====
+
+--- PAGE 78 ---
+Обработка запроса
+78
+
+
+===== PAGE BREAK =====
+
+--- PAGE 79 ---
+Конфигурация web.xml
+79
+
+
+===== PAGE BREAK =====
+
+--- PAGE 80 ---
+Конфигурация HelloWeb-servlet.xml
+80
+
+
+===== PAGE BREAK =====
+
+--- PAGE 81 ---
+Создание контроллера
+81
+Возвращаемое 
+представление
+Атрибуты модели
+
+
+===== PAGE BREAK =====
+
+--- PAGE 82 ---
+@RequestBody & @ResponseBody
+82
+ResponseTransfer 
+будет сериализован в 
+JSON
+LoginForm будет 
+десериализован из 
+JSON
+
+
+===== PAGE BREAK =====
+
+--- PAGE 83 ---
+@GetMapping
+83
+Есть аналогичные аннотации для Post, Put, Delete и Patch
+
+
+===== PAGE BREAK =====
+
+--- PAGE 84 ---
+@RequestParam
+84
+@PostMapping("/users")
+/* First Param is optional */
+public User createUser(
+@RequestParam(required = false) 
+Integer age, 
+@RequestParam String name) {
+   // does not matter
+}
+
+
+===== PAGE BREAK =====
+
+--- PAGE 85 ---
+Автоматическое преобразование
+параметров запроса в объект
+85
+@PostMapping("/users")
+/* Spring преобразует userDto 
+автоматически, если в классе есть 
+getters and setters */
+public User createUser(
+UserDto userDto) {
+    //
+}
+
+
+===== PAGE BREAK =====
+
+--- PAGE 86 ---
+@PathVariable
+86
+@GetMapping("/users/{userId}")
+public User getUser(
+@PathVariable(required = false) 
+String userId) {
+//...
+    return user;
+}
+
+
+===== PAGE BREAK =====
+
+--- PAGE 87 ---
+Автоматическое преобразование
+параметров URL в объект
+87
+@GetMapping(
+"/users/{userId}/{userName}")
+public User getUser(UserDto
+ userDto) {
+    /* Will set “userId” & 
+ “userName” properties
+ Automatically */
+    return user;
+}
+
+
+===== PAGE BREAK =====
+
+--- PAGE 88 ---
+Отображение методов на URL
+88
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+@GetMapping(params = {"user_id"})
+public ResponseEntity<?> getUserById(
+@RequestParam(name = "user_id") String userId) {
+    
+// Doesn’t matter
+    
+return new ResponseEntity<>(user, HttpStatus.OK);
+}
+@GetMapping(params = {"email"})
+public ResponseEntity<?> getUserByEmail(
+@RequestParam(name = "email") String email) {
+// Doesn’t matter
+    
+return new ResponseEntity<>(dtos, HttpStatus.OK);
+}
+}
+Один и тот же URL,
+одинаковый тип 
+параметра
+
+
+===== PAGE BREAK =====
+
+--- PAGE 89 ---
+@RestController
+89
+@Controller
++
+@ResponseBody
+=
+@RestController
+
+
+===== PAGE BREAK =====
+
+--- PAGE 90 ---
+Accept Header
+●Клиент сообщает серверу, какой формат 
+ответа он хочет получить от контроллера.
+●Используется заголовок Accept:
+GET http://localhost:8080
+/transactions/{userid}
+Accept: application/json
+90
+Ожидаемый формат ответа
+
+
+===== PAGE BREAK =====
+
+--- PAGE 91 ---
+HttpMessageConverter (1)
+●Spring сам не умеет в сериализацию / 
+маршалинг.
+●Сериализация / маршалинг реализуются 
+сторонними библиотеками.
+●HttpMessageConverter – адаптер для 
+сторонних библиотек.
+●Содержит 4 метода – canRead(MediaType), 
+canWrite(MediaType), read(Object, 
+InputStream, MediaType) и write(Object, 
+OutputStream, MediaType).
+91
+
+
+===== PAGE BREAK =====
+
+--- PAGE 92 ---
+HttpMessageConverter (2)
+92
+Есть готовые конвертеры “из коробки”:
+static {
+ClassLoader classLoader =
+AllEncompassingFormHttpMessageConverter
+.class.getClassLoader();
+jaxb2Present = ClassUtils.isPresent(
+"javax.xml.bind.Binder", classLoader);
+jackson2Present = /*...*/ 
+jackson2XmlPresent = /*...*/
+jackson2SmilePresent = /*...*/
+gsonPresent = /*...*/
+jsonbPresent = /*...*/
+}
+
+
+===== PAGE BREAK =====
+
+--- PAGE 93 ---
+Использование Spring Boot (1)
+93
+Позволяет упростить конфигурацию приложения.
+<parent>
+<groupId>org.springframework.boot</groupId>
+<artifactId>
+Spring-boot-starter-parent
+</artifactId>
+<version>2.1.3.RELEASE</version>
+<relativePath/>
+<!-- lookup parent from repository -->
+</parent>
+(...)
+
+
+===== PAGE BREAK =====
+
+--- PAGE 94 ---
+Использование Spring Boot (2)
+94
+<dependencies>
+<dependency>
+<groupId>org.springframework.boot</groupId>
+<artifactId>
+Spring-boot-starter-jdbc
+</artifactId>
+</dependency>
+<dependency>
+<groupId>org.springframework.boot</groupId>
+<artifactId>
+Spring-boot-starter-web
+</artifactId>
+</dependency>
+(...)
+</dependencies>
+
+
+===== PAGE BREAK =====
+
+--- PAGE 95 ---
+6. Spring Data REST
+95
+
+
+===== PAGE BREAK =====
+
+--- PAGE 96 ---
+Spring Data REST
+●Часть проекта Spring 
+Data.
+●Позволяет быстро 
+создать REST API к 
+репозиторию Spring 
+Data.
+96
+
+
+===== PAGE BREAK =====
+
+--- PAGE 97 ---
+Особенности Spring Data REST 
+●Ресурсы описываются в формате HAL.
+●3 основных вида ресурсов – коллекция (collection), 
+элемент (item) и ассоциация (association).
+●Поддерживается постраничный вывод.
+●Для коллекций поддерживается динамическая 
+фильтрация.
+●Специальный вид ресурсов – поисковый (search 
+resources) для вызова методов, формирующих 
+поисковые запросы.
+●Поддерживаются JPA, MongoDB, Neo4j, GemFire и 
+Cassandra.
+97
+
+
+===== PAGE BREAK =====
+
+--- PAGE 98 ---
+Hypertext Application Language (HAL)
+●“Work-in-progress” стандарт для описания 
+гипермедиа-ресурсов (hypermedia resources).
+●Гипермедиа – расширение гипертекста (+ 
+графика, видео, звук и т.д.).
+●Две нотации – JSON и XML.
+98
+
+
+===== PAGE BREAK =====
+
+--- PAGE 99 ---
+Пример ресурса HAL
+99
+
+
+===== PAGE BREAK =====
+
+--- PAGE 100 ---
+Использование Spring Data REST 
+1. Добавляем зависимость в Maven / Gradle.
+2. Конфигурируем.
+3. Выбираем стратегию экспорта репозитория.
+4. Выбираем базовый URI.
+5. Запускаем приложение.
+100
+
+
+===== PAGE BREAK =====
+
+--- PAGE 101 ---
+Конфигурация Maven / Gradle
+●
+Зависимость в Maven:
+<dependency>
+  <groupId>org.springframework.data</groupId>
+  <artifactId>spring-data-rest-webmvc</artifactId>
+  <version>3.3.4.RELEASE</version>
+</dependency>
+●
+Зависимость в Gradle:
+dependencies {
+… other project dependencies
+compile("org.springframework.data
+:spring-data-rest-webmvc
+:3.3.4.RELEASE")
+}
+101
+
+
+===== PAGE BREAK =====
+
+--- PAGE 102 ---
+Конфигурация Spring Data REST 
+●Не требуется, если используем Spring Boot.
+●Задаётся в классе 
+RepositoryRestMvcConfiguration, который 
+необходимо импортировать в конфигурацию 
+приложения.
+●Изменяется путём регистрации своего 
+конфигуратора RepositoryRestConfigurer 
+или наследования от класса адаптера 
+RepositoryRestConfigurerAdapter.
+102
+
+
+===== PAGE BREAK =====
+
+--- PAGE 103 ---
+Стратегия экспорта репозитория
+103
+Наименование
+Описание
+DEFAULT
+Открывает наружу все публичные интерфейсы 
+репозитория, но учитывает флаг exported в 
+аннотациях @(Repository)RestResource.
+ALL
+Открывает наружу все интерфейсы репозитория 
+без учёта модификаторов доступа и аннотаций.
+ANNOTATION
+Открывает наружу только ресурсы, помеченные 
+аннотациями @(Repository)RestResource с 
+учётом значения флага exported.
+VISIBILITY
+Открывает наружу только публичные 
+аннотированные ресурсы.
+
+
+===== PAGE BREAK =====
+
+--- PAGE 104 ---
+Изменение базового URI
+●
+Задаётся в application.properties:
+spring.data.rest.basePath=/api
+●
+Может быть задано в RepositoryRestConfigurer:
+@Component
+public class CustomizedRestMvcConfiguration extends 
+RepositoryRestConfigurerAdapter {
+  @Override
+  public void configureRepositoryRestConfiguration(
+RepositoryRestConfiguration config) {
+    config.setBasePath("/api");
+  }
+}
+104
+
+
+===== PAGE BREAK =====
+
+--- PAGE 105 ---
+Пример ресурса
+105
+
+
+===== PAGE BREAK =====
+
+--- PAGE 106 ---
+Метаданные о ресурсе
+106
+
+
+===== PAGE BREAK =====
+
+--- PAGE 107 ---
+Типы ресурсов в Spring Data REST 
+●Типы ресурсов определяются структурой 
+“открываемого наружу” репозитория.
+●От типа ресурса зависит набор методов, доступных 
+для взаимодействия с ним.
+●Есть следующие типы ресурсов:
+○Collection – взаимодействие с коллекцией.
+○Item – взаимодействие с элементами коллекции.
+○Association – взаимодействие с объектами, 
+“вложенными” в основную сущность.
+○Search и Query Method – интерфейсы к методам, 
+формирующим “поисковые” запросы (или просто 
+селекты) к БД.
+107
+
+
+===== PAGE BREAK =====
+
+--- PAGE 108 ---
+Коллекция – Collection Resource
+●URL ресурса – имя класса в нижнем регистре и 
+множественном числе – /api/orders.
+●Поддерживаемые методы HTTP – только GET и 
+POST.
+●Все остальные методы HTTP возвращают 405 
+Method Not Allowed.
+●“Открываться наружу” будут следующие методы:
+○findAll(Pageable)
+○findAll(Sort)
+○findAll()
+108
+
+
+===== PAGE BREAK =====
+
+--- PAGE 109 ---
+Элемент – Item Resource
+●Ресурс для взаимодействия с отдельными 
+элементами коллекции
+●Поддерживаемые методы HTTP – GET, PUT, 
+PATCH и DELETE.
+●“Открываться наружу” будут следующие 
+методы:
+○findById(...) // GET
+○save(...) // PUT, PATCH
+○delete(...) // DELETE
+109
+
+
+===== PAGE BREAK =====
+
+--- PAGE 110 ---
+Ассоциация – Association Resource
+●Ресурс для взаимодействия с ресурсами, 
+“вложенными” в свойства основного.
+●Поддерживаемые методы HTTP – GET, PUT, 
+POST и DELETE.
+●Метод POST поддерживается только в 
+ситуации, когда в ассоциации находится 
+коллекция.
+110
+
+
+===== PAGE BREAK =====
+
+--- PAGE 111 ---
+7. Введение в 
+криптографию
+111
+
+
+===== PAGE BREAK =====
+
+--- PAGE 112 ---
+Взаимодействие веб-сервисов
+112
+Svc A
+Svc B
+Svc C
+Svc D
+Internet
+Internet
+
+
+===== PAGE BREAK =====
+
+--- PAGE 113 ---
+Особенности решения
+●Протоколы – TLS / SSL.
+●Клиентом и сервером являются веб-сервисы.
+●Используется инфраструктура JRE / JDK и 
+сервера приложений.
+113
+
+
+===== PAGE BREAK =====
+
+--- PAGE 114 ---
+SSL – Secure Sockets Layer
+●Криптографический протокол.
+●Предложен в 1995 г. в браузере Netscape 
+Navigator.
+●Использует асимметричную криптографию 
+для аутентификации ключей обмена, 
+симметричное шифрование для сохранения 
+конфиденциальности, коды аутентификации 
+сообщений для целостности сообщений.
+●Со временем должен быть исключён в пользу 
+TLS.
+114
+
+
+===== PAGE BREAK =====
+
+--- PAGE 115 ---
+TLS – Transport Layer Security
+●Основан на SSL 3.0.
+●Предложен в 1999 г.
+●Актуальная версия – 1.3 (2018 г.).
+●Обратно совместим с SSL v3.
+115
+
+
+===== PAGE BREAK =====
+
+--- PAGE 116 ---
+TLS / SSL в иерархии протоколов
+116
+
+
+===== PAGE BREAK =====
+
+--- PAGE 117 ---
+Внутренняя иерархия TLS / SSL
+●Слой протокола подтверждения подключения 
+(Handshake Protocol Layer):
+○Протокол подтверждения подключения 
+(Handshake Protocol).
+○Протокол изменения параметров шифра 
+(Cipher Spec Protocol).
+○Предупредительный протокол (Alert 
+Protocol).
+●Слой протокола записи (Record Protocol Layer).
+117
+
+
+===== PAGE BREAK =====
+
+--- PAGE 118 ---
+Подтверждение связи (Handshake) (1)
+118
+
+
+===== PAGE BREAK =====
+
+--- PAGE 119 ---
+Подтверждение связи (Handshake) (2)
+119
+
+
+===== PAGE BREAK =====
+
+--- PAGE 120 ---
+Ключи и сертификаты
+●Ключ – число (обычно – очень большое), 
+используемое в криптографическом алгоритме для 
+шифрования и дешифрования сообщений.
+●Открытый ключ – ключ, передаваемый по открытому 
+каналу и используемый для шифрования сообщения.
+●Закрытый (или секретный) ключ – не 
+распространяется по открытым каналам, 
+используется для дешифрования сообщения.
+●Сертификат – электронный (или бумажный) 
+документ, подтверждающий принадлежность 
+открытого ключа владельцу.
+120
+
+
+===== PAGE BREAK =====
+
+--- PAGE 121 ---
+Асимметричное шифрование
+121
+
+
+===== PAGE BREAK =====
+
+--- PAGE 122 ---
+Симметричное шифрование
+122
+
+
+===== PAGE BREAK =====
+
+--- PAGE 123 ---
+Сертификаты TLS / SSL
+●Используются для проверки принадлежности 
+открытого ключа его реальному владельцу.
+●Имеют специфицированную структуру.
+●Возможные способы получения:
+○Сертификат, выданный CA.
+○Самоподписанный 
+сертификат.
+○“Пустой” сертификат.
+123
+
+
+===== PAGE BREAK =====
+
+--- PAGE 124 ---
+Центр сертификации (CA)
+●Центр сертификации, удостоверяющий центр 
+(Certiﬁcation Authority, CA) – организация, “чья 
+честность неоспорима, а открытый ключ 
+широко известен” (С).
+●Подтверждает подлинность ключей 
+шифрования своим сертификатом.
+●Обычно сертификаты объединяются в 
+цепочки.
+124
+
+
+===== PAGE BREAK =====
+
+--- PAGE 125 ---
+Иерархия сертификатов
+125
+
+
+===== PAGE BREAK =====
+
+--- PAGE 126 ---
+Самоподписанный сертификат
+●Сертификат, выданный самим его субъектом.
+●Не может быть отозван.
+●Технически, все сертификаты CA являются 
+самоподписанными.
+126
+
+
+===== PAGE BREAK =====
+
+--- PAGE 127 ---
+8. Криптография в Java
+127
+
+
+===== PAGE BREAK =====
+
+--- PAGE 128 ---
+Введение
+●Есть спецификация Java Cryptography 
+Architecture (JCA, не путать с Java Connector 
+Architecture!).
+●В случае “корпоративных” приложений 
+обычно реализуется на инфраструктурном 
+уровне.
+128
+
+
+===== PAGE BREAK =====
+
+--- PAGE 129 ---
+JCA
+129
+
+
+===== PAGE BREAK =====
+
+--- PAGE 130 ---
+JCA API (Out-of-Scope)
+130
+
+
+===== PAGE BREAK =====
+
+--- PAGE 131 ---
+Взаимная аутентификация сервисов
+131
+131
+Svc A
+Svc B
+Svc C
+Svc D
+Internet
+Internet
+
+
+===== PAGE BREAK =====
+
+--- PAGE 132 ---
+Keystore & Truststore (1)
+132
+●В Java обычно используется проприетарный формат 
+JKS.
+●Для работы с хранилищами используется утилита 
+keytool.
+
+
+===== PAGE BREAK =====
+
+--- PAGE 133 ---
+Keystore & Truststore (2)
+133
+Keystore
+TrustStore
+Хранятся приватные ключи и 
+сертификаты (клиентские или 
+серверные)
+Хранятся доверенные 
+сертификаты (корневые 
+самоподписанные CA root)
+Необходим для настройки SSL на 
+сервере
+Необходим для успешного 
+подключения к серверу на 
+клиентской стороне
+Клиент будет хранить свой 
+приватный ключ и сертификат в 
+keystore
+Сервер будет валидировать 
+клиента при двусторонней 
+аутентификации на основании 
+сертификатов в trustStore
+Используется API 
+javax.net.ssl.keyStore
+Используется API 
+javax.net.ssl.trustStore
+
+
+===== PAGE BREAK =====
+
+--- PAGE 134 ---
+Keystore & Truststore (3)
+●В JDK/JRE есть truststore “по умолчанию” – 
+$JAVA_HOME/lib/security/cacerts.
+●Пароль – changeit.
+●Сервер приложений обычно идёт в комплекте 
+со своими keystore и truststore.
+134
+
+
+===== PAGE BREAK =====
+
+--- PAGE 135 ---
+Утилита keytool
+●Предназначена для работы с хранилищами 
+JKS.
+●Идёт в комплекте поставки JRE.
+135
+
+
+===== PAGE BREAK =====
+
+--- PAGE 136 ---
+Команды keytool (1)
+●Создать ключи вместе с keystore:
+keytool -genkey -alias example.com 
+-keyalg RSA -keystore keystore.jks  
+-keysize 2048
+●Создать запрос сертификата (CSR) для 
+существующего Java keystore:
+keytool -certreq -alias example.com 
+-keystore keystore.jks -file 
+example.com.csr
+136
+
+
+===== PAGE BREAK =====
+
+--- PAGE 137 ---
+Команды keytool (2)
+●Загрузить корневой или промежуточный CA 
+сертификат:
+keytool -import -trustcacerts -alias 
+root -file Thawte.crt -keystore 
+keystore.jks
+●Импортировать доверенный сертификат:
+keytool -import -trustcacerts -alias 
+example.com -file example.com.crt 
+-keystore keystore.jks
+137
+
+
+===== PAGE BREAK =====
+
+--- PAGE 138 ---
+Команды keytool (3)
+●Сгенерировать самоподписанный сертификат 
+и keystore:
+keytool -genkey -keyalg RSA -alias 
+selfsigned -keystore keystore.jks 
+-storepass password -validity 360 
+-keysize 2048
+●Посмотреть сертификат:
+keytool -printcert -v -file 
+example.com.crt
+138
+
+
+===== PAGE BREAK =====
+
+--- PAGE 139 ---
+Команды keytool (4)
+●Посмотреть список сертификатов:
+keytool -list -v -keystore 
+keystore.jks
+●Проверить конкретный сертификат по алиасу:
+keytool -list -v -keystore 
+keystore.jks -alias example.com
+●Удалить сертификат:
+keytool -delete -alias example.com 
+-keystore keystore.jks
+139
+
+
+===== PAGE BREAK =====
+
+--- PAGE 140 ---
+Команды keytool (5)
+●Изменить пароль keystore:
+keytool -storepasswd -new 
+new_storepass -keystore keystore.jks
+●Экспортировать сертификат из keystore:
+keytool -export -alias example.com 
+-file example.com.crt -keystore 
+keystore.jks
+140
+
+
+===== PAGE BREAK =====
+
+--- PAGE 141 ---
+Команды keytool (6)
+●Посмотреть список доверенных корневых 
+сертификатов:
+keytool -list -v -keystore 
+$JAVA_HOME/jre/lib/security/cacerts
+●Добавить новый корневой сертификат в 
+truststore:
+keytool -import -trustcacerts -file 
+/path/to/ca/ca.pem -alias CA_ALIAS 
+-keystore 
+$JAVA_HOME/jre/lib/security/cacerts
+141
+
+
+===== PAGE BREAK =====
+
+--- PAGE 142 ---
+Пример 1: Подключение SSL в Spring Boot 
+для REST Controller
+server.ssl.key-store-type=JKS
+server.ssl.key-store=classpath:cert.jks
+server.ssl.key-store-password=changeit
+server.ssl.key-alias=key
+trust.store=classpath:cert.jks
+trust.store.password=changeit
+142
+
+
+===== PAGE BREAK =====
+
+--- PAGE 143 ---
+Пример 2: Настройка SSL в GlassFish (1)
+1. Генерируем приватный ключ:
+keytool -keysize 2048 -genkey -alias s1as 
+-keyalg RSA -dname 
+"CN=*.mydomain.com,O=Myorganization,L=city,S=
+state,C=country" -keypass changeit -storepass 
+changeit -keystore keystore.jks
+2. Генерируем CSR:
+keytool -certreq -alias youralias -file 
+yourcsrname.csr -keystore 
+yourkeystorename.jks
+143
+
+
+===== PAGE BREAK =====
+
+--- PAGE 144 ---
+Пример 2: Настройка SSL в GlassFish (2)
+3. Скачиваем файлы сертификата (3 штуки, их должен 
+выдать CA).
+4. Импортируем файлы сертификата:
+keytool -import -trustcacerts -alias root 
+-file (ROOT CERTIFICATE FILE NAME) -keystore 
+domain.key
+keytool -import -trustcacerts -alias intermed 
+-file (INTERMEDIATE CA FILE NAME) -keystore 
+domain.key
+keytool -import -alias mydomain.com -keystore 
+keystore.jks -trustcacerts -file 
+mydomain.com.crt
+144
+
+
+===== PAGE BREAK =====
+
+--- PAGE 145 ---
+Пример 2: Настройка SSL в GlassFish (3)
+5. Импортируем файлы в keystore по умолчанию:
+keytool -importkeystore -srckeystore 
+yourkeystorename.jks -destkeystore 
+keystore.jks
+145
+
+
+===== PAGE BREAK =====
+
+--- PAGE 146 ---
+Пример 3: Два узла WildFly, 
+самоподписанный сертификат (1)
+1. Генерируем серверный сертификат:
+$ keytool -genkeypair -alias localhost 
+-keyalg RSA -keysize 2048 -validity 365 
+-keystore server.keystore -dname "cn=Server 
+Administrator,o=Acme,c=GB" -keypass secret 
+-storepass secret
+2. Копируем keystore на сервер приложений:
+$ cp server.keystore 
+$JBOSS_HOME/standalone/configuration
+146
+
+
+===== PAGE BREAK =====
+
+--- PAGE 147 ---
+Пример 3: Два узла WildFly, 
+самоподписанный сертификат (2)
+3. Генерируем клиентский сертификат:
+$ keytool -genkeypair -alias client -keyalg 
+RSA -keysize 2048 -validity 365 -keystore 
+client.keystore -dname "CN=client" -keypass 
+secret -storepass secret
+4. Экспортируем содержимое клиентского и серверного 
+keystore в файлы сертификатов:
+$ keytool -exportcert  -keystore 
+server.keystore -alias localhost -keypass 
+secret -storepass secret -file server.crt
+$ keytool -exportcert  -keystore 
+client.keystore -alias client -keypass secret 
+-storepass secret -file client.crt
+147
+
+
+===== PAGE BREAK =====
+
+--- PAGE 148 ---
+Пример 3: Два узла WildFly, 
+самоподписанный сертификат (3)
+5. Импортируем сертификаты в клиентский и серверный 
+truststore:
+$ keytool -importcert -keystore 
+server.truststore -storepass secret -alias 
+client -trustcacerts -file client.crt 
+-noprompt
+$ keytool -importcert -keystore 
+client.truststore -storepass secret -alias 
+localhost -trustcacerts -file server.crt 
+-noprompt
+148
+
+
+===== PAGE BREAK =====
+
+--- PAGE 149 ---
+Пример 3: Два узла WildFly, 
+самоподписанный сертификат (4)
+6. Копируем клиентский truststore в конфигурацию 
+сервера приложений:
+$ cp client.truststore 
+$JBOSS_HOME/standalone/configuration
+149
+
+
+===== PAGE BREAK =====
+
+--- PAGE 150 ---
+9. Service Discovery
+150
+
+
+===== PAGE BREAK =====
+
+--- PAGE 151 ---
+Проблема
+151
+
+
+===== PAGE BREAK =====
+
+--- PAGE 152 ---
+Описание подхода
+●Обнаружение сервисов (Service Discovery) — 
+автоматическое определение устройств и сервисов, 
+предоставляемых этими устройствами в компьютерной 
+сети.
+●Протоколы обнаружения сервисов (Service Discovery 
+Protocol) — сетевые протоколы, реализующие SD.
+●Таких протоколов много: DNS Service Discovery (DNS-SD), 
+Dynamic Host Conﬁguration Protocol (DHCP), Service 
+Location Protocol (SLP), Universal Description Discovery 
+and Integration (UDDI) для веб-сервисов, Web Proxy 
+Autodiscovery Protocol (WPAD)...
+152
+
+
+===== PAGE BREAK =====
+
+--- PAGE 153 ---
+Решаемые задачи
+●Реконфигурация системы.
+●Упрощение администрирования.
+●Горизонтальная масштабируемость.
+153
+
+
+===== PAGE BREAK =====
+
+--- PAGE 154 ---
+Общая схема
+154
+
+
+===== PAGE BREAK =====
+
+--- PAGE 155 ---
+Особенности и варианты реализации
+●Общая концепция универсальна (искать можно не 
+только веб-сервисы!)
+●Варианты реализации (не являются прямыми 
+альтернативами!):
+○Инфраструктурное ПО (Kubernetes, nginx...).
+○Специальное прикладное ПО (Consul, ZooKeeper, 
+Etcd...).
+○“Прозрачно” силами платформы (Java EE).
+○Фреймворк (Spring Cloud [Netﬂix]).
+155
+
+
+===== PAGE BREAK =====
+
+--- PAGE 156 ---
+Инфраструктурное ПО
+156
+●Конфигурируем SD на уровне управления 
+виртуальными машинами / контейнерами.
+●Подробнее – см. модуль 11.
+
+
+===== PAGE BREAK =====
+
+--- PAGE 157 ---
+Специальное ПО: Consul
+●Система обнаружения сервисов  
+с распределенным хранилищем 
+“ключ-значение”.
+●Использует Gossip в качестве
+протокола обмена данными.
+●Распределённая; ПО ставится на каждый 
+узел сети.
+●Сервисы регистрируются путём создания файлов в 
+формате json.
+157
+
+
+===== PAGE BREAK =====
+
+--- PAGE 158 ---
+Архитектура Consul
+158
+
+
+===== PAGE BREAK =====
+
+--- PAGE 159 ---
+Регистрация сервиса в Consul
+/etc/consul.d/mongodb.json:
+159
+
+
+===== PAGE BREAK =====
+
+--- PAGE 160 ---
+Java EE
+●Все сервисы “by design” регистрируются в JNDI и 
+доступны через CDI.
+●Если логику “под капотом” реализуют EJB, их можно 
+масштабировать.
+●Конфигурация сервера приложений может быть 
+распределённой:
+○В виде пула экземпляров сервера.
+○В виде кластера.
+160
+
+
+===== PAGE BREAK =====
+
+--- PAGE 161 ---
+Java EE: EJB Pool @ GlassFish Cluster (1)
+161
+
+
+===== PAGE BREAK =====
+
+--- PAGE 162 ---
+Java EE: EJB Pool @ GlassFish Cluster (2)
+162
+
+
+===== PAGE BREAK =====
+
+--- PAGE 163 ---
+Spring Cloud
+●
+Инструментарий на базе Spring для построения 
+распределённых систем (а не облако от Spring!)
+●
+Следующий уровень инфраструктурной 
+иерархии (Spring -> Spring Boot -> Spring Cloud).
+●
+Ключевые возможности:
+○
+Распределённая конфигурация с версионированием.
+○
+Регистрация и автообнаружение сервисов.
+○
+Маршрутизация вызовов.
+○
+Организация взаимного вызова сервисов.
+○
+Балансировка нагрузки.
+163
+
+
+===== PAGE BREAK =====
+
+--- PAGE 164 ---
+Архитектура Spring Cloud
+164
+
+
+===== PAGE BREAK =====
+
+--- PAGE 165 ---
+Service Registry
+●API для взаимодействия с реестром сервисов.
+●Есть имплементации для популярных реестров (Eureka, 
+Consul, ZooKeeper, Kubernetes...)
+●Базовый интерфейс – DiscoveryClient.
+@Autowired
+private DiscoveryClient discoveryClient;
+@RequestMapping("/service-instances/{applicationName}")
+public List<ServiceInstance> serviceInstancesByApplicationName(
+@PathVariable String applicationName) {
+return this.discoveryClient.getInstances(applicationName);
+}
+165
+
+
+===== PAGE BREAK =====
+
+--- PAGE 166 ---
+Конфигурация Service Registry
+166
+●“Снаружи” – Maven / Gradle.
+●“Изнутри” – аннотации:
+
+
+===== PAGE BREAK =====
+
+--- PAGE 167 ---
+Использование Service Registry
+167
+
+
+===== PAGE BREAK =====
+
+--- PAGE 168 ---
+Spring Cloud Netﬂix
+●Бандл для построения SOA-систем на базе Spring Cloud и 
+стека Netﬂix OSS:
+○Eureka Server для SD.
+○Балансировщик нагрузки Ribbon.
+○Hystrix Circuit Breaker.
+168
+
+
+===== PAGE BREAK =====
+
+--- PAGE 169 ---
+Архитектура Spring Cloud Netﬂix
+169
+
+
+===== PAGE BREAK =====
+
+--- PAGE 170 ---
+10. Микросервисная
+архитектура
+170
+
+
+===== PAGE BREAK =====
+
+--- PAGE 171 ---
+Общие понятия
+●
+Микросервисная архитектура — вариант СОА, в котором 
+приложение строится из [насколько это возможно] 
+небольших, слабо связанных и легко изменяемых модулей 
+— микросервисов.
+●
+Идеология, а не стандарт или
+спецификация.
+●
+Получила распространение с
+ середины 2010-х гг.
+●
+Хорошо “ложится” на 
+методики гибкой разработки
+(agile-like) и практики DevOps.
+171
+
+
+===== PAGE BREAK =====
+
+--- PAGE 172 ---
+Особенности MSA
+●Модули легко заменить в любое время: акцент на 
+простоту, независимость развёртывания и 
+обновления.
+●Микросервис [по возможности] выполняет только 
+одну элементарную функцию.
+●Модули могут быть реализованы с использованием 
+разных стеков технологий и работать на разных 
+платформах.
+●Архитектура симметричная, а не иерархическая: 
+зависимости между микросервисами одноранговые.
+172
+
+
+===== PAGE BREAK =====
+
+--- PAGE 173 ---
+Пример системы на базе MSA
+173
+
+
+===== PAGE BREAK =====
+
+--- PAGE 174 ---
+Свойства микросервиса (1)
+1. Небольшой.
+2. Независимый.
+3. Строится вокруг бизнес-
+потребности и использует 
+ограниченный контекст 
+(Bounded Context).
+4. Взаимодействует с другими 
+микросервисами по сети на основе паттерна Smart 
+endpoints & dumb pipes.
+174
+
+
+===== PAGE BREAK =====
+
+--- PAGE 175 ---
+Свойства микросервиса (2)
+5. Его распределенная суть обязывает использовать 
+подход Design for failure.
+6. Централизация ограничена сверху 
+на минимуме.
+7. Процессы его разработки и 
+поддержки требуют автоматизации.
+8. Его развитие итерационное.
+175
+
+
+===== PAGE BREAK =====
+
+--- PAGE 176 ---
+Что значит “небольшой”?
+●Один сервис может развивать одна команда не более 
+чем из дюжины человек.
+●Команда из полудюжины человек может развивать 
+полдюжины сервисов.
+●Контекст (не только бизнеса, но и разработки) одного 
+сервиса помещается в голове одного человека.
+●Один сервис может быть полностью переписан одной 
+командой за одну Agile-итерацию.
+176
+
+
+===== PAGE BREAK =====
+
+--- PAGE 177 ---
+Что значит “независимый”?
+●Использует свой 
+контекст.
+●Не использует
+[общие] библиотеки.
+●Использует своё
+хранилище данных (!).
+●Следствие 
+независимости – при большом числе сервисов 
+требуются продвинутые инструменты CI и CD.
+177
+
+
+===== PAGE BREAK =====
+
+--- PAGE 178 ---
+Замена библиотек на API
+178
+
+
+===== PAGE BREAK =====
+
+--- PAGE 179 ---
+Smart Endpoints & Dumb Pipes
+●Для интеграции используются простые текстовые 
+протоколы (обычно REST на HTTP).
+●Допустимо использование бинарных протоколов 
+(например, RMI).
+●Использование синхронных вызовов не 
+приветствуется.
+●Практически все вызовы – удалённые, вследствие 
+чего частые взаимные вызовы сервисов вызывают 
+“просадку” быстродействия.
+179
+
+
+===== PAGE BREAK =====
+
+--- PAGE 180 ---
+Design For Failure
+●Есть ряд проблемных мест:
+○Ненадёжность сети (а практически все вызовы – 
+удалённые!).
+○Сложность реализации событийной архитектуры.
+●Их очень сложно и дорого устранить, вследствие чего:
+○Наличие некритичных ошибок при работе – 
+нормальная ситуация.
+○Повышаются требования к инфраструктуре, 
+позволяющей оперативно выявлять и исправлять 
+проблемы.
+180
+
+
+===== PAGE BREAK =====
+
+--- PAGE 181 ---
+Децентрализация данных
+●Каждый сервис 
+использует своё 
+хранилище.
+●Возникает 
+дополнительная задача
+синхронизации данных.
+●Используется модель
+Eventual Consistency.
+●Часто приходится усложнять архитектуру.
+181
+
+
+===== PAGE BREAK =====
+
+--- PAGE 182 ---
+Недостатки подхода (1)
+●Информационные барьеры между сервисами.
+●Сложности с организацией взаимных вызовов сервисов 
+из-за задержек вызовов по сети.
+●Сложные развёртывание и тестирование.
+●Не всегда возможно эффективно разделить 
+функциональность между микросервисами.
+●Большое число простых сервисов могут решать задачу 
+менее эффективно, чем небольшое число сложных.
+182
+
+
+===== PAGE BREAK =====
+
+--- PAGE 183 ---
+Недостатки подхода (2)
+●Сложности с обеспечением целостности данных и 
+транзакционных механизмов.
+●Из-за “зоопарка” технологий могут предъявляться 
+повышенные требования к квалификации 
+администраторов / девопсов.
+●Протокол HTTP не очень эффективен для организации 
+взаимодействия между сервисами (т.к. он для этого не 
+предназначен).
+●Размытость понятия микросервиса, повышенные 
+требования к квалификации программиста.
+183
+
+
+===== PAGE BREAK =====
+
+--- PAGE 184 ---
+11. Инфраструктура 
+для микросервисов
+184
+
+
+===== PAGE BREAK =====
+
+--- PAGE 185 ---
+Контейнеризация
+185
+
+
+===== PAGE BREAK =====
+
+--- PAGE 186 ---
+Docker
+●ПО для автоматизации 
+развёртывания и управления 
+приложениями в средах с 
+поддержкой контейнеризации.
+●Открытое ПО (Apache 2.0), 
+написано на Go.
+●Использует возможности контейнеризации, 
+предоставляемые ядром Linux (libcontainer).
+●Работает на Linux, Windows, macOS.
+●Есть репозитории готовых контейнеров (Docker Hub). 
+186
+
+
+===== PAGE BREAK =====
+
+--- PAGE 187 ---
+Архитектура Docker
+187
+
+
+===== PAGE BREAK =====
+
+--- PAGE 188 ---
+Балансировка нагрузки
+188
+
+
+===== PAGE BREAK =====
+
+--- PAGE 189 ---
+Оркестровка
+●Добавляется подсистема, которая
+координирует взаимодействие
+между сервисами (“дирижёр” – 
+Orchestrator).
+●Есть готовые решения для 
+оркестровки микросервисов:
+○Kubernetes;
+○Azure Kubernetes Service (ACS);
+○Apache Mesos;
+○Amazon Elastic Container Service (ECS).
+189
+
+
+===== PAGE BREAK =====
+
+--- PAGE 190 ---
+Хореография
+●Описывает взаимодействие 
+между несколькими сервисами.
+●В отличие от оркестровки,  
+“центрального” сервиса нет.
+●Административная логика 
+“размазана” по сервисам.
+●Более “честно” ложится на МСА, но сложнее в 
+реализации.
+●Могут использоваться брокеры событий (Event Broker).
+190
+
+
+===== PAGE BREAK =====
+
+--- PAGE 191 ---
+Kubernetes
+●Открытое ПО для автоматизации 
+развёртывания, масштабирования 
+и управления контейнеризованными 
+приложениями.
+●Разработан Google, написан на 
+языке Go, первая версия вышла 
+в 2014 г.
+●Поддерживает все основные технологии 
+контейнеризации, в т.ч. и Docker. 
+●Умеет в Service Discovery.
+191
+
+
+===== PAGE BREAK =====
+
+--- PAGE 192 ---
+Архитектура Kubernetes (1)
+192
+
+
+===== PAGE BREAK =====
+
+--- PAGE 193 ---
+Архитектура Kubernetes (2)
+●Узел (node) — отдельная физическая или виртуальная 
+машина, на которой развёрнуты и выполняются 
+контейнеры приложений.
+●Каждый узел в кластере содержит сервисы для запуска 
+приложений в контейнерах, а также компоненты, 
+предназначенные для управления узлом.
+●Под (pod — «стручок, кокон») — один или несколько 
+контейнеров, которым гарантирован запуск на одном 
+узле, обеспечивается разделение ресурсов, 
+межпроцессное взаимодействие и предоставляется 
+уникальный IP-адрес.
+193
+
+
+===== PAGE BREAK =====
+
+--- PAGE 194 ---
+Архитектура Kubernetes (3)
+●Том (volume) — общий ресурс хранения для 
+совместного использования из контейнеров, 
+развёрнутых в пределах одного пода.
+●Все объекты управления (узлы, поды, контейнеры) в 
+Kubernetes помечаются метками (label).
+●Cелекторы меток (label selector) — это запросы, 
+которые позволяют получить ссылку на объекты, 
+соответствующие какой-то из меток
+●Сервисом в Kubernetes называют совокупность 
+логически связанных наборов подов и политик доступа 
+к ним. 
+194
+
+
+===== PAGE BREAK =====
+
+--- PAGE 195 ---
+Kubernetes: пример кластера
+195
+
+
+===== PAGE BREAK =====
+
+--- PAGE 196 ---
+12. Микросервисы на Java
+196
+
+
+===== PAGE BREAK =====
+
+--- PAGE 197 ---
+Общие сведения
+●Т.к. микросервисы – те же веб-сервисы (только 
+маленькие!), можно использовать те же самые стеки 
+технологий. 
+●Специальные библиотеки и фреймворки существуют, 
+но используются редко.
+●Независимо от выбранного стека, есть общие подходы и 
+паттерны для решения типовых задач.
+●Можно применять решения для оркестровки / 
+хореографии и контейнеризацию.
+197
+
+
+===== PAGE BREAK =====
+
+--- PAGE 198 ---
+Проблема коммуникации
+●Т.к. сервисы маленькие, возникает проблема 
+эффективной коммуникации между ними.
+●Проблема актуальна, когда сложная функция 
+реализуется несколькими простыми сервисами.
+●Решение делится на две подзадачи:
+○Синхронная коммуникация – когда ответ нужен 
+“сразу же”.
+○Асинхронная коммуникация – когда ответ 
+формируется “в фоновом режиме”.
+198
+
+
+===== PAGE BREAK =====
+
+--- PAGE 199 ---
+Синхронная коммуникация
+●Снижает масштабируемость, без крайней 
+необходимости использовать не рекомендуется.
+●Обычно реализуется через REST@HTTP.
+●Можно использовать любую библиотеку, способную 
+формировать запросы HTTP, например:
+○java.net.http.HttpClient.
+○Apache HttpClient.
+○OkHttp.
+○JAX-RS.
+199
+
+
+===== PAGE BREAK =====
+
+--- PAGE 200 ---
+Асинхронная коммуникация
+●Реализуется с помощью обмена сообщениями между 
+сервисами.
+●Стандартные варианты – JMS и AMQP.
+●Для JMS нужно использовать брокер сообщений:
+○ActiveMQ.
+○RabbitMQ.
+○Kafka.
+200
+
+
+===== PAGE BREAK =====
+
+--- PAGE 201 ---
+Пример: обмен сообщениями через 
+ActiveMQ
+201
+
+
+===== PAGE BREAK =====
+
+--- PAGE 202 ---
+Микросервисы на Jakarta EE
+●Подход используется относительно редко.
+●Стандартный вариант – EJB + JAX-RS.
+●“Из коробки” есть Service Discovery с помощью JNDI.
+●Можно выбирать между масштабированием на уровне 
+экземпляров бинов и серверов приложений.
+●Нужно выбирать максимально “лёгкие” серверы 
+приложений (Jetty, Payara Micro etc).
+202
+
+
+===== PAGE BREAK =====
+
+--- PAGE 203 ---
+Микросервисы на Spring Boot
+●Де-факто – обычные веб-сервисы (Spring Web MVC REST 
+/ Spring Data REST).
+●Технология интеграции – на выбор программиста.
+●Для того, чтобы управлять пулами микросервисов, 
+нужно интегрироваться с сервером имён (например, 
+Eureka).
+●Для того, чтобы распределять нагрузку, нужно 
+интегрироваться с балансировщиком (например, 
+Ribbon).
+●Интеграция осуществляется “вручную”.
+203
+
+
+===== PAGE BREAK =====
+
+--- PAGE 204 ---
+Пример архитектуры
+204
+
+
+===== PAGE BREAK =====
+
+--- PAGE 205 ---
+Балансировка нагрузки и использование 
+индекса
+205
+
+
+===== PAGE BREAK =====
+
+--- PAGE 206 ---
+Микросервисы на Spring Cloud
+●
+Решение “из коробки” для реализации MSA.
+●
+Расширяет возможности Spring Boot.
+●
+Включает в себя следующий набор компонентов:
+○
+Spring Cloud Conﬁg Server.
+○
+Auth Server.
+○
+API Gateway.
+○
+Service Discovery.
+○
+Клиентский балансировщик, Circuit Breaker и HTTP-клиент.
+○
+Панель мониторинга.
+206
+
+
+===== PAGE BREAK =====
+
+--- PAGE 207 ---
+Пример архитектуры
+207
+
+
+===== PAGE BREAK =====
+
+--- PAGE 208 ---
+Spring Cloud Conﬁg Server
+●
+Сервер для хранения конфигурации распределённого 
+окружения.
+●
+Конфигурация хранится в формате “ключ-значение”.
+●
+Конфигурацию можно использовать в сервисах с помощью 
+аннотаций.
+●
+Сам сервер – приложение на базе Spring Boot. Включается 
+аннотацией @EnableConfigServer.
+●
+В клиентах подключается аннотацией 
+@EnableConfigClient.
+●
+Физически может хранить конфигурацию много где – 
+например, в git-репозитории.
+208
+
+
+===== PAGE BREAK =====
+
+--- PAGE 209 ---
+Spring Cloud Conﬁg Server:
+пример использования
+209
+
+
+===== PAGE BREAK =====
+
+--- PAGE 210 ---
+Auth Server
+●“SSO” для микросервисов.
+●Предоставляет возможности централизованной 
+аутентификации и авторизации для всех сервисов 
+приложения.
+●Интегрирован в инфраструктуру Spring Security.
+●Клиенты взаимодействуют с сервером по протоколу 
+OAuth 2.0.
+●
+Сам сервер – приложение на базе Spring Boot. Включается 
+аннотацией @EnableAuthorizationServer.
+210
+
+
+===== PAGE BREAK =====
+
+--- PAGE 211 ---
+Auth Server: пример использования
+211
+
+
+===== PAGE BREAK =====
+
+--- PAGE 212 ---
+API Gateway
+●Библиотека для построения “шлюзов” для доступа 
+внешних клиентов к микросервисам.
+●Построена на базе Spring Framework 5, Project Reactor и 
+Spring Boot 2.0.
+●Позволяет маршрутизировать запросы, используя 
+любые их атрибуты.
+●Интеграция “из коробки” с другими сервисами Spring 
+Cloud – Circuit Breaker, DiscoveryClient.
+212
+
+
+===== PAGE BREAK =====
+
+--- PAGE 213 ---
+API Gateway: пример использования
+213
+
+
+===== PAGE BREAK =====
+
+--- PAGE 214 ---
+Service Discovery
+214
+...см. модуль 9...
+
+
+===== PAGE BREAK =====
+
+--- PAGE 215 ---
+Load Balancer
+●Балансирует нагрузку между процессами сервисов (ваш 
+кэп!).
+●Работает в “связке” с Service Registry.
+●Можно использовать разные, “каноничный” вариант – 
+Ribbon из стека Netﬂix.
+●Два алгоритма балансировки нагрузки:
+○На стороне клиента.
+○На стороне сервера.
+215
+
+
+===== PAGE BREAK =====
+
+--- PAGE 216 ---
+Client-side & Server-side Load Balancing
+216
+На стороне сервера
+На стороне клиента
+
+
+===== PAGE BREAK =====
+
+--- PAGE 217 ---
+Load Balancer: пример использования
+217
+
+
+===== PAGE BREAK =====
+
+--- PAGE 218 ---
+Cirсuit Breaker
+●ПО, предотвращающее “заведомо обречённые” 
+запросы к сервисам.
+●“Каноничный” вариант – Hystrix из стека Netﬂix.
+●Конфигурируется аннотациями (пример для Hystrix):
+○@EnableCircuitBreaker.
+○@EnableHystrixDashboard.
+○@HystrixCommand(fallbackMethod = 
+"myFallbackMethod").
+218
+
+
+===== PAGE BREAK =====
+
+--- PAGE 219 ---
+Cirсuit Breaker: пример использования
+219
+
+
+===== PAGE BREAK =====
+
+--- PAGE 220 ---
+Панель мониторинга
+220
+
+
+===== PAGE BREAK =====
+
+--- PAGE 221 ---
+Специальные решения для 
+микросервисов
+●Существуют.
+●Используются достаточно редко.
+●Примеры:
+○Quarcus.
+○Micronaut.
+○Eclipse Vert.x.
+○Helidon.
+221
+
+
+===== PAGE BREAK =====
+
+--- PAGE 222 ---
+13. Веб-сервисы на базе 
+SOAP
+222
+
+
+===== PAGE BREAK =====
+
+--- PAGE 223 ---
+SOAP
+●Протокол для разработки веб-сервисов.
+●Базируется на идеологии RPC.
+●Стандартизирован W3C.
+●Есть реализации “по умолчанию” для различных 
+платформ.
+●Предполагает 
+использование 
+инфраструктурного
+ПО -- реестров и 
+сервисных шин.  
+223
+
+
+===== PAGE BREAK =====
+
+--- PAGE 224 ---
+Инфраструктура SOAP
+224
+
+
+===== PAGE BREAK =====
+
+--- PAGE 225 ---
+WSDL: Web Services Description Language
+●Язык спецификации SOAP веб-сервисов.
+●Базируется на XML.
+●Описывает весь интерфейс сервиса:
+○функции;
+○аргументы;
+○возвращаемые значения.
+●Может автогенерироваться по API сервиса, или, 
+наоборот – API сервиса может автогенерироваться по 
+WSDL.
+225
+
+
+===== PAGE BREAK =====
+
+--- PAGE 226 ---
+Структура документа WSDL 1.1 (1)
+●Types (определение типов данных) — определение вида 
+отправляемых и получаемых сервисом XML-сообщений.
+●Message (элементы данных) — сообщения, 
+используемые web-сервисом
+●PortType (абстрактные операции) — список операций, 
+которые могут быть выполнены с сообщениями.
+●Binding (связывание сервисов) — способ, которым 
+сообщение будет доставлено.
+226
+
+
+===== PAGE BREAK =====
+
+--- PAGE 227 ---
+Структура документа WSDL 1.1 (2)
+227
+
+
+===== PAGE BREAK =====
+
+--- PAGE 228 ---
+Пример описания сервиса на WSDL 1.1
+<message name="getTermRequest">
+   <part name="term" type="xs:string"/>
+</message>
+<message name="getTermResponse">
+   <part name="value" type="xs:string"/>
+</message>
+<portType name="glossaryTerms">
+  <operation name="getTerm">
+      <input message="getTermRequest"/>
+      <output message="getTermResponse"/>
+  </operation>
+</portType>
+228
+
+
+===== PAGE BREAK =====
+
+--- PAGE 229 ---
+WSDL 1.1 vs WSDL 2.0
+229
+
+
+===== PAGE BREAK =====
+
+--- PAGE 230 ---
+JAX-WS
+●“Каноничный” вариант реализации SOAP веб-сервисов 
+на Java.
+●Входит в спецификацию Java EE, поддерживается 
+любым full proﬁle сервером приложений.
+●Основан на метапрограммировании – разметке класса 
+аннотациями.
+●Хорошо совместим с EJB.
+●WSDL можно генерировать автоматически по коду (или 
+наоборот – код по WSDL).
+230
+
+
+===== PAGE BREAK =====
+
+--- PAGE 231 ---
+Аннотации JAX-WS
+●
+@WebService — указывает на то, что Java класс (или интерфейс) 
+является веб-сервисом.
+●
+@WebMethod — позволяет настроить то, как будет отображаться метод 
+класса на операцию сервиса.
+●
+@WebParam — позволяет настроить то, как будет отображаться 
+конкретный параметр операции на WSDL-часть (part) и XML элемент.
+●
+@WebResult — позволяет настроить то, как будет отображаться 
+возвращаемое значение операции на WSDL-часть (part) и XML элемент.
+●
+@Oneway — указывает на то, что операция является односторонней, то 
+есть не имеет выходных параметров.
+●
+@SOAPBinding — позволяет настроить то, как будет отображаться 
+сервис на протокол SOAP.
+231
+
+
+===== PAGE BREAK =====
+
+--- PAGE 232 ---
+Пример сервиса на JAX-WS: интерфейс
+@WebService
+public interface EmployeeService {
+    @WebMethod
+    Employee getEmployee(int id);
+    @WebMethod
+    Employee updateEmployee(int id, String name);
+    @WebMethod
+    boolean deleteEmployee(int id);
+    @WebMethod
+    Employee addEmployee(int id, String name);
+    // …
+}
+232
+
+
+===== PAGE BREAK =====
+
+--- PAGE 233 ---
+Пример сервиса на JAX-WS: реализация
+@WebService(endpointInterface = "com.example.EmployeeService")
+public class EmployeeServiceImpl implements EmployeeService {
+    @Inject 
+    private EmployeeRepository employeeRepositoryImpl;
+    @WebMethod
+    public Employee getEmployee(int id) {
+        return employeeRepositoryImpl.getEmployee(id);
+    }
+    @WebMethod
+    public Employee updateEmployee(int id, String name) {
+        return employeeRepositoryImpl.updateEmployee(id, name);
+    }
+    // …
+}
+233
+
+
+===== PAGE BREAK =====
+
+--- PAGE 234 ---
+Пример сервиса на JAX-WS: публикация
+public class EmployeeServicePublisher {
+    public static void main(String[] args) {
+        Endpoint.publish(
+ "http://localhost:8080/employeeservice", 
+         new EmployeeServiceImpl());
+    }
+}
+234
+
+
+===== PAGE BREAK =====
+
+--- PAGE 235 ---
+SOAP-клиент на Java
+●Обычный класс на Java.
+●Использует аннотацию javax.xml.ws.WebServiceRef 
+для инъекции сервиса:
+@WebServiceRef(wsdlLocation="http://localhost
+:8080/employeeservice?wsdl")
+static EmployeeService service;
+●Взаимодействие с сервисом реализуется через прокси-
+класс (порт):
+EmployeeService port = 
+service.getEmployeeServicePort();
+235
+
+
+===== PAGE BREAK =====
+
+--- PAGE 236 ---
+SOAP-клиент на Java: wsimport
+●Утилита, входила в состав JDK до версии 1.8.
+●Сейчас доступна для загрузки как независимое 
+OpenSource-приложение, либо как плагин Maven.
+●Позволяет сгенерировать стаб клиента по дескриптору 
+WSDL:
+> wsimport -d -keep -verbose 
+http://localhost:8080/soap/mywebservice?wsdl
+236
+
+
+===== PAGE BREAK =====
+
+--- PAGE 237 ---
+SOAP-клиент на Java: JAX-WS
+// Стаб клиента сгенерирован с помощью wsimport
+public class EmployeeServiceClient {
+  public static void main(String[] args) throws Exception {
+    URL url = 
+      new URL("http://localhost:8080/employeeservice?wsdl");
+    EmployeeService_Service employeeService_Service 
+      = new EmployeeService_Service(url);
+    EmployeeService employeeServiceProxy 
+      = employeeService_Service.getEmployeeServiceImplPort();
+    List<Employee> allEmployees 
+      = employeeServiceProxy.getAllEmployees();
+  }
+}
+237
+
+
+===== PAGE BREAK =====
+
+--- PAGE 238 ---
+14. Реестры сервисов и 
+сервисные шины
+238
+
+
+===== PAGE BREAK =====
+
+--- PAGE 239 ---
+Реестры сервисов
+239
+
+
+===== PAGE BREAK =====
+
+--- PAGE 240 ---
+UDDI: Universal Description, 
+Discovery and Integration
+●Централизованное хранилище дескрипторов WSDL со 
+стандартизированным API.
+●Предложен в 2000 г., специфицирован OASIS.
+●Реализует функциональность Service Discovery для 
+SOAP.
+●Есть разные реализации от разных вендоров.
+●Разработан для публичных сервисов, но в настоящее 
+время используется, в основном, во внутренней 
+инфраструктуре.
+240
+
+
+===== PAGE BREAK =====
+
+--- PAGE 241 ---
+Принцип работы UDDI
+241
+
+
+===== PAGE BREAK =====
+
+--- PAGE 242 ---
+Структура реестра UDDI
+242
+Белые 
+страницы
+Жёлтые 
+страницы
+Зелёные 
+страницы
+●
+Наименование 
+компании.
+●
+Контактная 
+информация.
+●
+Краткое 
+описание.
+●
+Идентификато-
+ры (ИНН / КПП и 
+тд и тп).
+●
+Список 
+предоставляе-
+мых сервисов.
+●
+Индустриальные 
+коды (а-ля 
+ОКВЭД).
+●
+Почтовые и 
+географические 
+индексы.
+●
+Техническая 
+информация о 
+сервисах.
+●
+Спецификация 
+API.
+●
+Связывающие 
+шаблоны.
+
+
+===== PAGE BREAK =====
+
+--- PAGE 243 ---
+UDDI: пример записи в реестре
+<businessEntity businessKey = "uuid:C0E6D5A8-C446-4f01-99DA-70E212685A40"
+   operator = "http://www.ibm.com" authorizedName = "John Doe">
+   <name>Acme Company</name>
+   <description>
+      We create cool Web services
+   </description>
+   <contacts>
+      <contact useType = "general info">
+         <description>General Information</description>
+         <personName>John Doe</personName>
+         <phone>(123) 123-1234</phone>
+         <email>jdoe@acme.com</email>
+      </contact>
+   </contacts>
+   <businessServices>
+      ...
+   </businessServices>
+   <identifierBag>
+      <keyedReference tModelKey = "UUID:8609C81E-EE1F-4D5A-B202-3EB13AD01823" 
+         name = "D-U-N-S" value = "123456789" />
+   </identifierBag>
+   <categoryBag>
+      <keyedReference tModelKey = "UUID:C0B9FE13-179F-413D-8A5B-5004DB8E5BB2" 
+         name = "NAICS" value = "111336" />
+   </categoryBag>
+</businessEntity>
+243
+
+
+===== PAGE BREAK =====
+
+--- PAGE 244 ---
+UDDI: описание сервиса
+<businessService serviceKey = 
+      "uuid:D6F1B765-BDB3-4837-828D-8284301E5A2A"
+   businessKey =     
+      "uuid:C0E6D5A8-C446-4f01-99DA-70E212685A40">
+   <name>Hello World Web Service</name>
+   <description>A friendly Web service</description>
+   <bindingTemplates>
+      ...
+   </bindingTemplates>
+   <categoryBag />
+</businessService>
+244
+
+
+===== PAGE BREAK =====
+
+--- PAGE 245 ---
+UDDI: связывающий шаблон
+<bindingTemplate serviceKey = "uuid:D6F1B765-BDB3-4837-828D-8284301E5A2A"
+   bindingKey = "uuid:C0E6D5A8-C446-4f01-99DA-70E212685A40" >
+   <description>Hello World SOAP Binding </description>
+   <accessPoint URLType = "http">http://localhost:8080 </accessPoint>
+   <tModelInstanceDetails>
+      <tModelInstanceInfo tModelKey = 
+                                "uuid:EB1B645F-CF2F-491f-811A-4868705F5904" >
+         <instanceDetails>
+            <overviewDoc>
+               <description>
+                  references the description of the WSDL service definition
+               </description>               
+               <overviewURL>
+                  http://localhost/helloworld.wsd l
+               </overviewURL>
+            </overviewDoc>
+         </instanceDetails>
+      </tModelInstanceInfo>
+   </tModelInstanceDetails>
+</bindingTemplate>
+245
+
+
+===== PAGE BREAK =====
+
+--- PAGE 246 ---
+UDDI API
+246
+
+
+===== PAGE BREAK =====
+
+--- PAGE 247 ---
+Сервисные шины
+●Сервисная шина предприятия (Enterprise Service Bus, 
+ESB) — ПО, обеспечивающее обмен сообщениями 
+между различными ИС на принципах СОА.
+247
+
+
+===== PAGE BREAK =====
+
+--- PAGE 248 ---
+Возможности ESB
+●
+Синхронный и асинхронный вызов сервисов.
+●
+Использование защищённого транспорта, с 
+гарантированной доставкой сообщений, 
+поддерживающего транзакционную модель.
+●
+Маршрутизация сообщений.
+●
+Доступ к данным из сторонних ИС с помощью адаптеров.
+●
+Обработка и преобразование сообщений.
+●
+Оркестровка и хореография сервисов.
+●
+Разнообразные механизмы контроля и управления 
+(аудиты, протоколирование).
+248
+
+
+===== PAGE BREAK =====
+
+--- PAGE 249 ---
+Примеры решений ESB
+249
+Коммерческие
+Открытые
+●
+IBM App Connect.
+●
+InterSystems Ensemble.
+●
+Information_Builders iWay 
+Service Manager.
+●
+Microsoft Azure Service Bus.
+●
+Microsoft BizTalk Server.
+●
+Mule ESB.
+●
+Oracle ESB.
+●
+Progress Software Sonic ESB.
+●
+SAP Process Integration.
+●
+TIBCO Software 
+ActiveMatrix BusinessWorks.
+●
+Apache Camel.
+●
+Apache ServiceMix.
+●
+Apache Synapse.
+●
+Fuse ESB from Red Hat.
+●
+JBoss ESB.
+●
+NetKernel.
+●
+Open ESB.
+●
+Petals ESB.
+●
+Spring Integration.
+●
+UltraESB.
+●
+WSO2 ESB.
+
+
+===== PAGE BREAK =====
+
+--- PAGE 250 ---
+Mule ESB
+●Платформа ESB и фреймворк для 
+интеграции сервисов от MuleSoft.
+●Написана на Java, может выступать в 
+качестве брокера и для сервисов на других 
+платформах.
+●Есть открытая и коммерческая версии.
+●Есть адаптеры для разных видов сервисов.
+●Есть Anypoint Studio – IDE на базе Eclipse для 
+разработки проектов на базе Mule.
+250
+
+
+===== PAGE BREAK =====
+
+--- PAGE 251 ---
+Mule: основные понятия
+●Каждое сообщение (message) делится на две части 
+– заголовок (header) и полезную нагрузку (payload).
+●Обмен сообщениями реализуется через потоки 
+(ﬂows). Каждое приложение содержит один или 
+несколько потоков.
+●Есть два способа конфигурации потоков:
+○Через дескрипторы XML.
+○Графический – с помощью Anypoint Studio.
+251
+
+
+===== PAGE BREAK =====
+
+--- PAGE 252 ---
+Mule: проекты
+●Проект – обычное Java-приложение.
+●Может собираться Anypoint Studio, может – с 
+помощью Maven.
+●Для сборки с помощью Maven нужно подключить 
+плагин:
+<pluginGroups>
+    <pluginGroup>org.mule.tools</pluginGroup>
+</pluginGroups>
+252
+
+
+===== PAGE BREAK =====
+
+--- PAGE 253 ---
+Взаимодействие с объектом сообщения
+public Object onCall(
+MuleEventContext eventContext) 
+throws Exception {
+MuleMessage message = eventContext
+.getMessage();
+message.setPayload("Message payload" +
+" is changed here.");
+return message;
+}
+253
+
+
+===== PAGE BREAK =====
+
+--- PAGE 254 ---
+Конфигурация потока с помощью XML
+254
+
+
+===== PAGE BREAK =====
+
+--- PAGE 255 ---
+Конфигурация потока с помощью
+Anypoint Studio
+255

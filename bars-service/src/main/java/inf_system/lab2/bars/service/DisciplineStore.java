@@ -1,6 +1,7 @@
 package inf_system.lab2.bars.service;
 
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -10,22 +11,13 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
-@ApplicationScoped
+@Component
 public class DisciplineStore {
-
-    private static final String DEFAULT_DISCIPLINES = "1,2,3";
 
     private final Set<Long> knownDisciplines;
     private final Map<Long, Set<Long>> disciplineLabWorks = new ConcurrentHashMap<>();
 
-    public DisciplineStore() {
-        String configured = System.getProperty("bars.disciplines");
-        if (configured == null || configured.isBlank()) {
-            configured = System.getenv("BARS_DISCIPLINES");
-        }
-        if (configured == null || configured.isBlank()) {
-            configured = DEFAULT_DISCIPLINES;
-        }
+    public DisciplineStore(@Value("${bars.disciplines:1,2,3}") String configured) {
         this.knownDisciplines = Arrays.stream(configured.split(","))
                 .map(String::trim)
                 .filter(token -> !token.isEmpty())
